@@ -326,6 +326,8 @@ def main() -> int:
 
     if void and (not void.get("build_style") or void.get("has_custom_build")):
         print("WARNING: Void template uses custom do_build/do_install — verify build commands in pkg.toml!", file=sys.stderr)
+    if void and fetch_text(f"https://github.com/void-linux/void-packages/tree/master/srcpkgs/{void_name}/patches"):
+        print("WARNING: Void template has patches/ — build may need distribution patches or older C standard.", file=sys.stderr)
 
     out_dir = os.path.join(PACKAGES_DIR, args.name, version)
     out_file = os.path.join(out_dir, "pkg.toml")

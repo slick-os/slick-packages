@@ -131,17 +131,24 @@ jobs:
                   *) FINAL_BUILD="$FINAL_BUILD $recipe" ;;
                 esac
               done
+              rm -f out/failed_pkgs.txt
+              FAILED=""
               for recipe in $FINAL_BUILD packages/ostree/pkg.toml packages/flatpak/pkg.toml packages/iwd/pkg.toml packages/bluez/pkg.toml packages/wireplumber/pkg.toml packages/xdg-desktop-portal-wlr/pkg.toml; do
                 echo "$TO_BUILD" | grep -q "$recipe" || continue
                 echo "=== Building $recipe ==="
-                yoink --out-dir out/new_pkgs --work-dir work build "$recipe"
-                for ynk in out/new_pkgs/*.ynk; do
-                  case "$ynk" in
-                    */glibc-*|*/gcc-libs-*|*/bash-*|*/readline-*|*/ncurses-*|*/openssl-*|*/xz-*|*/zstd-*|*/zlib-*|*/libarchive-*|*/libxml2-*|*/curl-*) continue ;;
-                  esac
-                  [ -f "$ynk" ] && yoink --root / install "$ynk" --force || true
-                done
+                if yoink --out-dir out/new_pkgs --work-dir work build "$recipe"; then
+                  for ynk in out/new_pkgs/*.ynk; do
+                    case "$ynk" in
+                      */glibc-*|*/gcc-libs-*|*/bash-*|*/readline-*|*/ncurses-*|*/openssl-*|*/xz-*|*/zstd-*|*/zlib-*|*/libarchive-*|*/libxml2-*|*/curl-*) continue ;;
+                    esac
+                    [ -f "$ynk" ] && yoink --root / install "$ynk" --force || true
+                  done
+                else
+                  echo "FAILED: $recipe"
+                  FAILED="$FAILED $recipe"
+                fi
               done
+              [ -z "$FAILED" ] || echo "$FAILED" > out/failed_pkgs.txt
             '
 
       - name: Publish new .ynk binaries to Cloudflare R2
@@ -231,4 +238,12 @@ jobs:
             git add repo.json
             git commit -m "chore(repo): update repo.json from CI"
             git push
+          fi
+
+      - name: Fail if any package failed to build
+        if: steps.plan.outputs.to_build != ''
+        run: |
+          if [ -s slick-packages/out/failed_pkgs.txt ]; then
+            echo "Failed packages:$(cat slick-packages/out/failed_pkgs.txt)"
+            exit 1
           fi
