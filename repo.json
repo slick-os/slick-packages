@@ -1916,6 +1916,22 @@
         "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/systemd-libs/pkg.toml"
       }
     ],
+    "tree": [
+      {
+        "name": "tree",
+        "version": "2.1.1",
+        "arch": "x86_64",
+        "description": "Directory listing program displaying a depth indented list of files",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 204694,
+        "binary_url": "https://repo.slickos.org/tree-2.1.1-x86_64.ynk",
+        "binary_sha256": "ed56864135dd6ee0e0925608552919d1f0dfa79c76c440e1ab0ad2bb1e1c2f61",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/tree/pkg.toml"
+      }
+    ],
     "tzdata": [
       {
         "name": "tzdata",
