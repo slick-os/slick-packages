@@ -81,26 +81,34 @@ jobs:
 
       - name: Fetch only build-time dependency .ynk packages (if needed)
         if: steps.plan.outputs.to_build != ''
+        env:
+          TO_BUILD: ${{ steps.plan.outputs.to_build }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
         run: |
           cd slick-packages
-          python3 - <<'PY'
-          import json, os, urllib.request
-
-          build_deps = {"wlroots", "wf-config", "ell", "ostree", "inih", "pipewire", "lua"}
-          if not os.path.exists("repo.json"):
-              raise SystemExit(0)
-          data = json.load(open("repo.json"))
-          for name in sorted(build_deps):
-              entries = data.get("packages", {}).get(name, [])
-              if not entries:
-                  continue
-              url = entries[0].get("binary_url")
-              if not url:
-                  continue
-              fn = os.path.join("out/pkgs", os.path.basename(url))
-              print(f"Fetching build-dep {url}...")
-              urllib.request.urlretrieve(url, fn)
-          PY
+          DEPS_TO_FETCH=""
+          case " $TO_BUILD " in
+            *wayfire*) DEPS_TO_FETCH="$DEPS_TO_FETCH wlroots wf-config" ;;
+          esac
+          case " $TO_BUILD " in
+            *iwd*|*bluez*) DEPS_TO_FETCH="$DEPS_TO_FETCH ell" ;;
+          esac
+          case " $TO_BUILD " in
+            *flatpak*) DEPS_TO_FETCH="$DEPS_TO_FETCH ostree" ;;
+          esac
+          case " $TO_BUILD " in
+            *wireplumber*) DEPS_TO_FETCH="$DEPS_TO_FETCH pipewire lua" ;;
+          esac
+          case " $TO_BUILD " in
+            *xdg-desktop-portal-wlr*) DEPS_TO_FETCH="$DEPS_TO_FETCH inih" ;;
+          esac
+          [ -z "$DEPS_TO_FETCH" ] && exit 0
+          for dep in $DEPS_TO_FETCH; do
+            fn=$(python3 -c "import json,os; d=json.load(open('repo.json'))['packages'].get('$dep',[]); print(os.path.basename(d[0]['binary_url']) if d else '')")
+            [ -n "$fn" ] && aws s3 cp "s3://${R2_BUCKET}/${fn}" "out/pkgs/${fn}" --endpoint-url "${R2_ENDPOINT}"
+          done
 
       - name: Build missing .ynk packages in Arch glibc builder container
         if: steps.plan.outputs.to_build != ''
