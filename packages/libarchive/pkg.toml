@@ -1,0 +1,17 @@
+name = "libarchive"
+version = "3.8.11.1"
+arch = "x86_64"
+description = "Multi-format archive and compression library"
+deps = ["glibc", "acl", "zlib", "bzip2", "xz", "zstd", "lz4", "openssl", "expat"]
+makedeps = []
+source_url = "none"
+sha256 = "skip"
+
+build = """
+mkdir -p "$PKG_DIR/usr/lib" "$PKG_DIR/usr/bin" "$PKG_DIR/usr/include"
+cp -a /usr/lib/libarchive.so* "$PKG_DIR/usr/lib/"
+[ -x /usr/bin/bsdtar ] && cp -a /usr/bin/bsdtar "$PKG_DIR/usr/bin/" || true
+[ -x /usr/bin/bsdcpio ] && cp -a /usr/bin/bsdcpio "$PKG_DIR/usr/bin/" || true
+cp -a /usr/include/archive*.h "$PKG_DIR/usr/include/" 2>/dev/null || true
+test -e "$PKG_DIR/usr/lib/libarchive.so.13"
+"""

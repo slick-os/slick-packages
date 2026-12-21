@@ -1,0 +1,14 @@
+name = "libxcrypt"
+version = "4.5.2"
+arch = "x86_64"
+description = "Modern library for one-way hashing of passwords (libcrypt.so.2)"
+deps = ["glibc"]
+makedeps = []
+source_url = "none"
+sha256 = "skip"
+
+build = """
+mkdir -p "$PKG_DIR/usr/lib"
+cp -a /usr/lib/libcrypt.so* "$PKG_DIR/usr/lib/"
+test -e "$PKG_DIR/usr/lib/libcrypt.so.2"
+"""

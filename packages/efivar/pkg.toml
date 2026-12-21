@@ -1,0 +1,14 @@
+name = "efivar"
+version = "39"
+arch = "x86_64"
+description = "Tools and libraries to work with EFI variables"
+deps = ["glibc"]
+makedeps = []
+source_url = "https://github.com/rhboot/efivar/archive/refs/tags/39.tar.gz"
+sha256 = "c9edd15f2eeeea63232f3e669a48e992c7be9aff57ee22672ac31f5eca1609a6"
+
+build = """
+cd efivar-39
+make -j$(nproc) SUBDIRS=src ERRORS=
+make DESTDIR="$PKG_DIR" LIBDIR=/usr/lib SUBDIRS=src install
+"""

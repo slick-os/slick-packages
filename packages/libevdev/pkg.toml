@@ -1,0 +1,19 @@
+name = "libevdev"
+version = "1.14.0"
+arch = "x86_64"
+description = "Wrapper library for evdev devices"
+deps = ["glibc"]
+makedeps = []
+source_url = "https://www.freedesktop.org/software/libevdev/libevdev-1.14.0.tar.xz"
+sha256 = "5a0966c7110648665983848bad696c7acba614a2160d2865d535397101007332"
+
+build = """
+cd libevdev-1.14.0
+meson setup build \
+  --prefix=/usr \
+  --buildtype=release \
+  -Dtests=disabled \
+  -Ddocumentation=disabled
+ninja -C build
+DESTDIR="$PKG_DIR" ninja -C build install
+"""

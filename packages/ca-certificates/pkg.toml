@@ -1,0 +1,15 @@
+name = "ca-certificates"
+version = "20250225.1"
+arch = "x86_64"
+description = "Common CA certificates for TLS verification"
+deps = []
+makedeps = []
+source_url = "none"
+sha256 = "skip"
+
+build = """
+mkdir -p "$PKG_DIR/etc/ssl/certs"
+cp -L /etc/ssl/certs/ca-certificates.crt "$PKG_DIR/etc/ssl/certs/ca-certificates.crt"
+ln -sf /etc/ssl/certs/ca-certificates.crt "$PKG_DIR/etc/ssl/cert.pem"
+test -s "$PKG_DIR/etc/ssl/certs/ca-certificates.crt"
+"""

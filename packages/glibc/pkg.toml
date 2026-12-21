@@ -1,0 +1,24 @@
+name = "glibc"
+version = "2.44"
+arch = "x86_64"
+description = "GNU C Library (glibc runtime, dynamic linker, and headers)"
+deps = []
+makedeps = []
+source_url = "none"
+sha256 = "skip"
+
+build = """
+pacman -Qlq glibc > /tmp/glibc.files
+while IFS= read -r f; do
+  [ -e "$f" ] || [ -L "$f" ] || continue
+  if [ -d "$f" ] && [ ! -L "$f" ]; then
+    mkdir -p "$PKG_DIR$f"
+  else
+    mkdir -p "$PKG_DIR$(dirname "$f")"
+    cp -a "$f" "$PKG_DIR$f"
+  fi
+done < /tmp/glibc.files
+rm -f /tmp/glibc.files
+test -e "$PKG_DIR/usr/lib/libc.so.6"
+test -e "$PKG_DIR/usr/lib/ld-linux-x86-64.so.2"
+"""

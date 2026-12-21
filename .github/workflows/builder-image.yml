@@ -1,0 +1,58 @@
+name: Build Builder Image
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docker/Dockerfile.builder"
+      - ".github/workflows/builder-image.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout slick-packages
+        uses: actions/checkout@v4
+        with:
+          path: slick-packages
+
+      - name: Checkout yoink
+        uses: actions/checkout@v4
+        with:
+          repository: slick-os/yoink
+          path: yoink
+
+      - name: Setup Rust (musl target for portable static yoink)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-musl
+
+      - name: Build static yoink binary
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang
+          CC_x86_64_unknown_linux_musl=clang cargo build --release \
+            --manifest-path yoink/Cargo.toml \
+            --target x86_64-unknown-linux-musl
+          cp yoink/target/x86_64-unknown-linux-musl/release/yoink slick-packages/docker/yoink
+          chmod 755 slick-packages/docker/yoink
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push builder image
+        uses: docker/build-push-action@v6
+        with:
+          context: slick-packages/docker
+          file: slick-packages/docker/Dockerfile.builder
+          push: true
+          tags: ghcr.io/slick-os/slickos-builder:latest

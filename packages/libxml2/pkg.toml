@@ -1,0 +1,15 @@
+name = "libxml2"
+version = "2.15.4"
+arch = "x86_64"
+description = "XML C parser and toolkit"
+deps = ["glibc", "zlib"]
+makedeps = []
+source_url = "https://download.gnome.org/sources/libxml2/2.15/libxml2-2.15.4.tar.xz"
+sha256 = "98087fd181d9070724f3fbc65c7377db03038eb92bd882374daff44940138821"
+
+build = """
+cd libxml2-2.15.4
+meson setup build --prefix=/usr --buildtype=release -Dpython=disabled -Dicu=disabled
+ninja -C build
+DESTDIR="$PKG_DIR" ninja -C build install
+"""

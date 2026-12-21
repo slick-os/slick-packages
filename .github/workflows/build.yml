@@ -1,0 +1,151 @@
+name: Build Packages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/**"
+      - "scripts/**"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+    inputs:
+      rebuild_all:
+        description: "Rebuild all packages even if .ynk already exists in R2"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  packages: read
+
+env:
+  R2_BUCKET: slickos-repo
+  R2_ENDPOINT: https://acc4ce1a78ee1448229f94c6a0ac3456.r2.cloudflarestorage.com
+  BINARY_BASE_URL: https://repo.slickos.org
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout slick-packages
+        uses: actions/checkout@v4
+        with:
+          path: slick-packages
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Fetch existing .ynk binaries from Cloudflare R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p slick-packages/out/pkgs slick-packages/out/new_pkgs slick-packages/work
+          if [ "${{ inputs.rebuild_all }}" != "true" ]; then
+            aws s3 sync "s3://${R2_BUCKET}" slick-packages/out/pkgs \
+              --endpoint-url "${R2_ENDPOINT}" \
+              --exclude "*" --include "*.ynk"
+            if ! ls slick-packages/out/pkgs/*.ynk >/dev/null 2>&1 && gh release view pkgs-v1 --repo "${{ github.repository }}" >/dev/null 2>&1; then
+              echo "R2 bucket is empty; migrating existing .ynk packages from pkgs-v1..."
+              gh release download pkgs-v1 --repo "${{ github.repository }}" -D slick-packages/out/pkgs -p '*.ynk' || true
+              aws s3 sync slick-packages/out/pkgs "s3://${R2_BUCKET}" \
+                --endpoint-url "${R2_ENDPOINT}" \
+                --exclude "*" --include "*.ynk"
+            fi
+          fi
+
+      - name: Build missing .ynk packages in Arch glibc builder container
+        run: |
+          docker run --rm \
+            -v "${PWD}/slick-packages:/workspace" \
+            -w /workspace \
+            ghcr.io/slick-os/slickos-builder:latest \
+            sh -eu -c '
+              TO_BUILD=""
+              for recipe in $(find packages -name pkg.toml | sort -r); do
+                name=$(awk -F\" "/^name *=/{print \$2; exit}" "$recipe")
+                ver=$(awk -F\" "/^version *=/{print \$2; exit}" "$recipe")
+                arch=$(awk -F\" "/^arch *=/{print \$2; exit}" "$recipe")
+                arch=${arch:-x86_64}
+                ynk="${name}-${ver}-${arch}.ynk"
+                if [ -f "out/pkgs/$ynk" ]; then
+                  echo "=== Skipping $ynk (already in R2) ==="
+                else
+                  TO_BUILD="$TO_BUILD $recipe"
+                fi
+              done
+
+              if [ -n "$TO_BUILD" ]; then
+                for ynk in out/pkgs/wlroots-*.ynk out/pkgs/wf-config-*.ynk out/pkgs/ell-*.ynk out/pkgs/ostree-*.ynk out/pkgs/inih-*.ynk out/pkgs/pipewire-*.ynk out/pkgs/lua-*.ynk; do
+                  [ -f "$ynk" ] && yoink --root / install "$ynk" --force || true
+                done
+                FINAL_BUILD=""
+                for recipe in $TO_BUILD; do
+                  case "$recipe" in
+                    *ostree*|*flatpak*|*iwd*|*bluez*|*wireplumber*|*xdg-desktop-portal-wlr*) ;;
+                    *) FINAL_BUILD="$FINAL_BUILD $recipe" ;;
+                  esac
+                done
+                for recipe in $FINAL_BUILD packages/ostree/pkg.toml packages/flatpak/pkg.toml packages/iwd/pkg.toml packages/bluez/pkg.toml packages/wireplumber/pkg.toml packages/xdg-desktop-portal-wlr/pkg.toml; do
+                  echo "$TO_BUILD" | grep -q "$recipe" || continue
+                  echo "=== Building $recipe ==="
+                  yoink --out-dir out/new_pkgs --work-dir work build "$recipe"
+                  for ynk in out/new_pkgs/*.ynk; do
+                    case "$ynk" in
+                      */glibc-*|*/gcc-libs-*|*/bash-*|*/readline-*|*/ncurses-*|*/openssl-*|*/xz-*|*/zstd-*|*/zlib-*|*/libarchive-*|*/libxml2-*|*/curl-*) continue ;;
+                    esac
+                    [ -f "$ynk" ] && yoink --root / install "$ynk" --force || true
+                  done
+                done
+              else
+                echo "=== All packages already built, nothing to compile ==="
+              fi
+            '
+
+      - name: Publish new .ynk binaries to Cloudflare R2
+        if: always()
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+        run: |
+          cd slick-packages
+          if ls out/new_pkgs/*.ynk >/dev/null 2>&1; then
+            aws s3 sync out/new_pkgs "s3://${R2_BUCKET}" \
+              --endpoint-url "${R2_ENDPOINT}" \
+              --exclude "*" --include "*.ynk"
+            cp out/new_pkgs/*.ynk out/pkgs/
+          else
+            echo "No new .ynk binaries to upload."
+          fi
+
+      - name: Regenerate repo.json, upload to R2, and push
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+        run: |
+          docker run --rm \
+            -v "${PWD}/slick-packages:/workspace" \
+            -w /workspace \
+            -e BINARY_BASE_URL="${BINARY_BASE_URL}" \
+            ghcr.io/slick-os/slickos-builder:latest \
+            ./scripts/gen-repo.sh
+          cd slick-packages
+          aws s3 cp repo.json "s3://${R2_BUCKET}/repo.json" \
+            --endpoint-url "${R2_ENDPOINT}" \
+            --content-type "application/json" \
+            --cache-control "no-cache, max-age=60"
+          if ! git diff --quiet repo.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add repo.json
+            git commit -m "chore(repo): update repo.json from CI"
+            git push
+          fi

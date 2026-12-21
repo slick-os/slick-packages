@@ -1,0 +1,24 @@
+name = "gdk-pixbuf"
+version = "2.42.12"
+arch = "x86_64"
+description = "Image loading library for GTK"
+deps = ["glibc", "glib", "libpng", "libjpeg-turbo"]
+makedeps = []
+source_url = "https://download.gnome.org/sources/gdk-pixbuf/2.42/gdk-pixbuf-2.42.12.tar.xz"
+sha256 = "b9505b3445b9a7e48ced34760c3bcb73e966df3ac94c95a148cb669ab748e3c7"
+
+build = """
+cd gdk-pixbuf-2.42.12
+meson setup build \
+  --prefix=/usr \
+  --buildtype=release \
+  -Dbuiltin_loaders=all \
+  -Dtiff=disabled \
+  -Dman=false \
+  -Dtests=false \
+  -Dinstalled_tests=false \
+  -Dintrospection=disabled \
+  -Dgtk_doc=false
+ninja -C build
+DESTDIR="$PKG_DIR" ninja -C build install
+"""

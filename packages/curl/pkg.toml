@@ -1,0 +1,26 @@
+name = "curl"
+version = "8.24.0.1"
+arch = "x86_64"
+description = "Command-line tool and library for transferring data with URLs"
+deps = ["glibc", "openssl", "zlib", "zstd", "ca-certificates"]
+makedeps = []
+source_url = "https://curl.se/download/curl-8.24.0.tar.xz"
+sha256 = "fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174"
+
+build = """
+cd curl-8.24.0
+CFLAGS="-O2 -Wno-error -Wno-discarded-qualifiers" ./configure \
+  --prefix=/usr \
+  --with-openssl \
+  --with-zlib \
+  --with-zstd \
+  --enable-versioned-symbols \
+  --with-ca-bundle=/etc/ssl/certs/ca-certificates.crt \
+  --without-libpsl \
+  --without-nghttp2 \
+  --without-libidn2 \
+  --without-brotli \
+  --disable-ldap
+make -j$(nproc)
+make DESTDIR="$PKG_DIR" install
+"""

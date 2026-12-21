@@ -1,0 +1,19 @@
+name = "fontconfig"
+version = "2.18.4"
+arch = "x86_64"
+description = "Library for configuring and customizing font access"
+deps = ["glibc", "expat", "freetype", "libintl"]
+makedeps = []
+source_url = "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/archive/2.18.4/fontconfig-2.18.4.tar.gz"
+sha256 = "cecf4125622ed674d5630b6deaeff43e3695afe197bdcc560363a1820d858112"
+
+build = """
+cd fontconfig-2.18.4
+meson setup build \
+  --prefix=/usr \
+  --buildtype=release \
+  -Ddoc=disabled \
+  -Dtests=disabled
+ninja -C build
+DESTDIR="$PKG_DIR" ninja -C build install
+"""

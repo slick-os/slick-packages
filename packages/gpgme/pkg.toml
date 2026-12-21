@@ -1,0 +1,15 @@
+name = "gpgme"
+version = "2.3.1"
+arch = "x86_64"
+description = "C wrapper library for GnuPG (libgpgme.so.45)"
+deps = ["glibc", "libgpg-error", "libassuan", "gnupg"]
+makedeps = []
+source_url = "none"
+sha256 = "skip"
+
+build = """
+mkdir -p "$PKG_DIR/usr/lib" "$PKG_DIR/usr/include"
+cp -a /usr/lib/libgpgme*.so* "$PKG_DIR/usr/lib/"
+cp -a /usr/include/gpgme*.h "$PKG_DIR/usr/include/" 2>/dev/null || true
+test -e "$PKG_DIR/usr/lib/libgpgme.so.45"
+"""

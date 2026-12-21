@@ -1,0 +1,19 @@
+name = "swaybg"
+version = "1.2.1"
+arch = "x86_64"
+description = "Wallpaper tool for Wayland compositors"
+deps = ["glibc", "wayland", "wayland-protocols", "cairo"]
+makedeps = []
+source_url = "https://github.com/swaywm/swaybg/releases/download/v1.2.1/swaybg-1.2.1.tar.gz"
+sha256 = "6af1fdf0e57b1cc5345febed786b761fea0e170943a82639f94cfaed7df84f8f"
+
+build = """
+cd swaybg-1.2.1
+meson setup build \
+  --prefix=/usr \
+  --buildtype=release \
+  -Dgdk-pixbuf=disabled \
+  -Dman-pages=disabled
+ninja -C build
+DESTDIR="$PKG_DIR" ninja -C build install
+"""

@@ -1,0 +1,22 @@
+name = "wlroots"
+version = "0.20.3"
+arch = "x86_64"
+description = "Modular Wayland compositor library"
+deps = ["glibc", "eudev", "libdrm", "libinput", "libxkbcommon", "mesa", "pixman", "seatd", "wayland", "wayland-protocols"]
+makedeps = []
+source_url = "https://gitlab.freedesktop.org/wlroots/wlroots/-/releases/0.20.3/downloads/wlroots-0.20.3.tar.gz"
+sha256 = "461111b1642392c274d09b661147ed53e71e557c096ff63c9ff1ee1831b9fb62"
+
+build = """
+cd wlroots-0.20.3
+meson setup build \
+  --prefix=/usr \
+  --buildtype=release \
+  -Dwerror=false \
+  -Dexamples=false \
+  -Dxwayland=disabled \
+  -Drenderers=gles2 \
+  -Dbackends=drm,libinput
+ninja -C build
+DESTDIR="$PKG_DIR" ninja -C build install
+"""

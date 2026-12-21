@@ -1,0 +1,14 @@
+name = "libdeflate"
+version = "1.25"
+arch = "x86_64"
+description = "Heavily optimized library for DEFLATE/zlib/gzip compression and decompression"
+deps = ["glibc"]
+makedeps = []
+source_url = "none"
+sha256 = "skip"
+
+build = """
+mkdir -p "$PKG_DIR/usr/lib"
+cp -a /usr/lib/libdeflate.so* "$PKG_DIR/usr/lib/"
+test -e "$PKG_DIR/usr/lib/libdeflate.so.0"
+"""

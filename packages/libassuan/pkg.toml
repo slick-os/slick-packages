@@ -1,0 +1,15 @@
+name = "libassuan"
+version = "3.0.2.1"
+arch = "x86_64"
+description = "IPC library used by some GnuPG related software"
+deps = ["glibc", "libgpg-error"]
+makedeps = []
+source_url = "none"
+sha256 = "skip"
+
+build = """
+mkdir -p "$PKG_DIR/usr/lib" "$PKG_DIR/usr/include"
+cp -a /usr/lib/libassuan.so* "$PKG_DIR/usr/lib/"
+cp -a /usr/include/assuan.h "$PKG_DIR/usr/include/" 2>/dev/null || true
+test -e "$PKG_DIR/usr/lib/libassuan.so.9"
+"""

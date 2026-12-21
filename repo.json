@@ -1,0 +1,2256 @@
+{
+  "packages": {
+    "acl": [
+      {
+        "name": "acl",
+        "version": "2.3.2",
+        "arch": "x86_64",
+        "description": "Access control list utilities, libraries and headers",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 42960,
+        "binary_url": "https://repo.slickos.org/acl-2.3.2-x86_64.ynk",
+        "binary_sha256": "2c6d7d65d495820b30523afee138c14b88b3926787c45b3bdfdb8626d7fc69cb",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/acl/pkg.toml"
+      }
+    ],
+    "alsa-lib": [
+      {
+        "name": "alsa-lib",
+        "version": "1.2.13",
+        "arch": "x86_64",
+        "description": "The Advanced Linux Sound Architecture (ALSA) library",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 5883833,
+        "binary_url": "https://repo.slickos.org/alsa-lib-1.2.13-x86_64.ynk",
+        "binary_sha256": "6c88fd038cd54f462890ee6911b9a18626954e6262457b378aff396a133d43d7",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/alsa-lib/pkg.toml"
+      }
+    ],
+    "alsa-utils": [
+      {
+        "name": "alsa-utils",
+        "version": "1.2.13",
+        "arch": "x86_64",
+        "description": "ALSA utilities (aplay, amixer, speaker-test, alsactl)",
+        "deps": [
+          "glibc",
+          "alsa-lib",
+          "ncurses"
+        ],
+        "makedeps": [],
+        "installed_size": 4451350,
+        "binary_url": "https://repo.slickos.org/alsa-utils-1.2.13-x86_64.ynk",
+        "binary_sha256": "8ae18bfd70c2ee372b3a9748181835895ce7c753aa6a8ad5771705ced63206f1",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/alsa-utils/pkg.toml"
+      }
+    ],
+    "appstream": [
+      {
+        "name": "appstream",
+        "version": "1.0.4",
+        "arch": "x86_64",
+        "description": "Cross-distro metadata library for software components",
+        "deps": [
+          "glibc",
+          "glib",
+          "libxml2",
+          "libxmlb",
+          "libyaml",
+          "curl"
+        ],
+        "makedeps": [],
+        "installed_size": 4625525,
+        "binary_url": "https://repo.slickos.org/appstream-1.0.4-x86_64.ynk",
+        "binary_sha256": "6ab63238302fed524136dbca9fa1ab136e145d4773f5cd5576e1e280065cc8fe",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/appstream/pkg.toml"
+      }
+    ],
+    "bash": [
+      {
+        "name": "bash",
+        "version": "5.2.37",
+        "arch": "x86_64",
+        "description": "The GNU Bourne Again shell",
+        "deps": [
+          "glibc",
+          "ncurses"
+        ],
+        "makedeps": [],
+        "installed_size": 5287812,
+        "binary_url": "https://repo.slickos.org/bash-5.2.37-x86_64.ynk",
+        "binary_sha256": "75c1134c7d7e9f47b2784d8f87795e8104a9529685a6112987bad87294b0594a",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/bash/pkg.toml"
+      }
+    ],
+    "bluez": [
+      {
+        "name": "bluez",
+        "version": "5.79",
+        "arch": "x86_64",
+        "description": "Official Linux Bluetooth protocol stack (bluetoothd and bluetoothctl)",
+        "deps": [
+          "glibc",
+          "glib",
+          "dbus",
+          "eudev",
+          "readline"
+        ],
+        "makedeps": [
+          "glib",
+          "dbus",
+          "eudev",
+          "readline"
+        ],
+        "installed_size": 4504256,
+        "binary_url": "https://repo.slickos.org/bluez-5.79-x86_64.ynk",
+        "binary_sha256": "f78dec638a31737f40f78aa082a18626bf1cb5cd50a73dc78be74f08d1224672",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/bluez/pkg.toml"
+      }
+    ],
+    "brotli": [
+      {
+        "name": "brotli",
+        "version": "1.2.1",
+        "arch": "x86_64",
+        "description": "Generic-purpose lossless compression algorithm",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 1001776,
+        "binary_url": "https://repo.slickos.org/brotli-1.2.1-x86_64.ynk",
+        "binary_sha256": "a0f290d46d8660b7e17a64e511d51afd2b033f8e44f63037480bac9290b46787",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/brotli/pkg.toml"
+      }
+    ],
+    "btrfs-progs": [
+      {
+        "name": "btrfs-progs",
+        "version": "6.12",
+        "arch": "x86_64",
+        "description": "Btrfs filesystem utilities",
+        "deps": [
+          "glibc",
+          "util-linux-libs",
+          "e2fsprogs",
+          "lzo",
+          "zlib",
+          "zstd",
+          "eudev"
+        ],
+        "makedeps": [
+          "e2fsprogs",
+          "lzo",
+          "zlib",
+          "zstd",
+          "eudev"
+        ],
+        "installed_size": 31930459,
+        "binary_url": "https://repo.slickos.org/btrfs-progs-6.12-x86_64.ynk",
+        "binary_sha256": "6b84be50b95803eb542b9a593ec9061d1ba81ca8a3ba2d027e44ba94d1c467a3",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/btrfs-progs/pkg.toml"
+      }
+    ],
+    "bubblewrap": [
+      {
+        "name": "bubblewrap",
+        "version": "0.11.0",
+        "arch": "x86_64",
+        "description": "Unprivileged sandboxing tool",
+        "deps": [
+          "glibc",
+          "libcap"
+        ],
+        "makedeps": [],
+        "installed_size": 101918,
+        "binary_url": "https://repo.slickos.org/bubblewrap-0.11.0-x86_64.ynk",
+        "binary_sha256": "319e15c59e215f24b30d27afa3abb263dcc50ea33e272d700a0626d2c2ed222c",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/bubblewrap/pkg.toml"
+      }
+    ],
+    "bzip2": [
+      {
+        "name": "bzip2",
+        "version": "1.0.8",
+        "arch": "x86_64",
+        "description": "High-quality data compression library (libbz2)",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 74720,
+        "binary_url": "https://repo.slickos.org/bzip2-1.0.8-x86_64.ynk",
+        "binary_sha256": "c3be264c2e250ea8013e70a675aaf4f3e1dac87289513ad5bdbc64645a059ec0",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/bzip2/pkg.toml"
+      }
+    ],
+    "ca-certificates": [
+      {
+        "name": "ca-certificates",
+        "version": "20250225.1",
+        "arch": "x86_64",
+        "description": "Common CA certificates for TLS verification",
+        "deps": [],
+        "makedeps": [],
+        "installed_size": 172240,
+        "binary_url": "https://repo.slickos.org/ca-certificates-20250225.1-x86_64.ynk",
+        "binary_sha256": "a9856686884592e4f707067430a30cc93b01980895f472d9a886df1d89bf3c5c",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/ca-certificates/pkg.toml"
+      }
+    ],
+    "cairo": [
+      {
+        "name": "cairo",
+        "version": "1.18.6",
+        "arch": "x86_64",
+        "description": "2D graphics library",
+        "deps": [
+          "glibc",
+          "fontconfig",
+          "freetype",
+          "glib",
+          "libpng",
+          "pixman",
+          "zlib"
+        ],
+        "makedeps": [],
+        "installed_size": 2266661,
+        "binary_url": "https://repo.slickos.org/cairo-1.18.6-x86_64.ynk",
+        "binary_sha256": "1a116a64b343ab49469f2ad3f502be5a4c98689ae3470876dfde474723c3bbe6",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/cairo/pkg.toml"
+      }
+    ],
+    "curl": [
+      {
+        "name": "curl",
+        "version": "8.24.0.1",
+        "arch": "x86_64",
+        "description": "Command-line tool and library for transferring data with URLs",
+        "deps": [
+          "glibc",
+          "openssl",
+          "zlib",
+          "zstd",
+          "ca-certificates"
+        ],
+        "makedeps": [],
+        "installed_size": 5443939,
+        "binary_url": "https://repo.slickos.org/curl-8.24.0.1-x86_64.ynk",
+        "binary_sha256": "bd74f4e7a8f79c85b577d598300ab08aefd346e52ac3bccc6fd23b5d032092ce",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/curl/pkg.toml"
+      }
+    ],
+    "dbus": [
+      {
+        "name": "dbus",
+        "version": "1.16.2.1",
+        "arch": "x86_64",
+        "description": "Freedesktop.org message bus system",
+        "deps": [
+          "glibc",
+          "expat"
+        ],
+        "makedeps": [],
+        "installed_size": 1345792,
+        "binary_url": "https://repo.slickos.org/dbus-1.16.2.1-x86_64.ynk",
+        "binary_sha256": "a796332b2fc1fca2d16d6dcc4c7be2799c4d6fdbdb033a1cf1c1d6d588bdf568",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/dbus/pkg.toml"
+      }
+    ],
+    "dejavu-fonts": [
+      {
+        "name": "dejavu-fonts",
+        "version": "2.37",
+        "arch": "x86_64",
+        "description": "DejaVu TrueType font family",
+        "deps": [],
+        "makedeps": [],
+        "installed_size": 10208608,
+        "binary_url": "https://repo.slickos.org/dejavu-fonts-2.37-x86_64.ynk",
+        "binary_sha256": "8d0473b222a6d2fa64c1ecfe6fa707805a7c1a7952bbe73ea6c3831d82779d19",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/dejavu-fonts/pkg.toml"
+      }
+    ],
+    "dosfstools": [
+      {
+        "name": "dosfstools",
+        "version": "4.2",
+        "arch": "x86_64",
+        "description": "DOS filesystem utilities (mkfs.vfat, fsck.vfat)",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 839283,
+        "binary_url": "https://repo.slickos.org/dosfstools-4.2-x86_64.ynk",
+        "binary_sha256": "2ad31544a82a0cfe289cb464eff6dcd554bdf887eb20cc7dcc7d0bce02743754",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/dosfstools/pkg.toml"
+      }
+    ],
+    "e2fsprogs": [
+      {
+        "name": "e2fsprogs",
+        "version": "1.47.2",
+        "arch": "x86_64",
+        "description": "Ext2/3/4 filesystem utilities",
+        "deps": [
+          "glibc",
+          "util-linux-libs"
+        ],
+        "makedeps": [],
+        "installed_size": 21538962,
+        "binary_url": "https://repo.slickos.org/e2fsprogs-1.47.2-x86_64.ynk",
+        "binary_sha256": "3fc9e3c62c989c3105c76bcc5a242b28c36c553b365df2b13df162683ac9f3cb",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/e2fsprogs/pkg.toml"
+      }
+    ],
+    "efibootmgr": [
+      {
+        "name": "efibootmgr",
+        "version": "18",
+        "arch": "x86_64",
+        "description": "Linux user-space application to modify the EFI Boot Manager",
+        "deps": [
+          "glibc",
+          "efivar"
+        ],
+        "makedeps": [
+          "efivar"
+        ],
+        "installed_size": 210848,
+        "binary_url": "https://repo.slickos.org/efibootmgr-18-x86_64.ynk",
+        "binary_sha256": "0a716e49103a29e74154219db5e272032476d74a32edfd5fbc0275c61437fbaf",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/efibootmgr/pkg.toml"
+      }
+    ],
+    "efivar": [
+      {
+        "name": "efivar",
+        "version": "39",
+        "arch": "x86_64",
+        "description": "Tools and libraries to work with EFI variables",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 2605959,
+        "binary_url": "https://repo.slickos.org/efivar-39-x86_64.ynk",
+        "binary_sha256": "0851f400b1d86a0dc7e238d9a189cb5005cb55b8073a22d92eada6b24f2f3424",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/efivar/pkg.toml"
+      }
+    ],
+    "ell": [
+      {
+        "name": "ell",
+        "version": "0.69",
+        "arch": "x86_64",
+        "description": "Embedded Linux Library (required by iwd)",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 792484,
+        "binary_url": "https://repo.slickos.org/ell-0.69-x86_64.ynk",
+        "binary_sha256": "ea07b3d1c173dab288178e00b29b9f5e02d0f3a35a5d76a7327648d8c66768ea",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/ell/pkg.toml"
+      }
+    ],
+    "eudev": [
+      {
+        "name": "eudev",
+        "version": "3.3.2",
+        "arch": "x86_64",
+        "description": "Standalone udev device manager (systemd-free)",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 30471017,
+        "binary_url": "https://repo.slickos.org/eudev-3.3.2-x86_64.ynk",
+        "binary_sha256": "dc644e57e435f81684ace692ac3f860f879ea1f06dad923a5bfe07aad47c7042",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/eudev/pkg.toml"
+      }
+    ],
+    "expat": [
+      {
+        "name": "expat",
+        "version": "2.11.0",
+        "arch": "x86_64",
+        "description": "Stream-oriented XML parser library",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 1041118,
+        "binary_url": "https://repo.slickos.org/expat-2.11.0-x86_64.ynk",
+        "binary_sha256": "5f69b860379692cd6dd7e12007a32d8b3b07974c752908afa2165e6f3b0c5c3f",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/expat/pkg.toml"
+      }
+    ],
+    "fastfetch": [
+      {
+        "name": "fastfetch",
+        "version": "2.73.0",
+        "arch": "x86_64",
+        "description": "Fast neofetch-like system information tool",
+        "deps": [
+          "glibc",
+          "zlib"
+        ],
+        "makedeps": [],
+        "installed_size": 4364973,
+        "binary_url": "https://repo.slickos.org/fastfetch-2.73.0-x86_64.ynk",
+        "binary_sha256": "0a898a1df58535fcadbd5856e5616d9b56b546fd256b217b23c2280f5bb4bd0d",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/fastfetch/pkg.toml"
+      }
+    ],
+    "fcft": [
+      {
+        "name": "fcft",
+        "version": "3.3.3",
+        "arch": "x86_64",
+        "description": "Simple library for font loading and glyph rasterization",
+        "deps": [
+          "glibc",
+          "fontconfig",
+          "freetype",
+          "harfbuzz",
+          "pixman",
+          "utf8proc"
+        ],
+        "makedeps": [],
+        "installed_size": 171208,
+        "binary_url": "https://repo.slickos.org/fcft-3.3.3-x86_64.ynk",
+        "binary_sha256": "30173e80db1c6a95e2cdac6955b9af6e5199c7725c39d2ecfa242014fad2cc99",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/fcft/pkg.toml"
+      }
+    ],
+    "file": [
+      {
+        "name": "file",
+        "version": "5.46",
+        "arch": "x86_64",
+        "description": "File type identification utility (libmagic)",
+        "deps": [
+          "glibc",
+          "zlib",
+          "zstd"
+        ],
+        "makedeps": [],
+        "installed_size": 11219580,
+        "binary_url": "https://repo.slickos.org/file-5.46-x86_64.ynk",
+        "binary_sha256": "e25b42ddc645b55bfb0c4bf1b668068f17e6b7ca005a4b721bab5c686aeacb0b",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/file/pkg.toml"
+      }
+    ],
+    "flatpak": [
+      {
+        "name": "flatpak",
+        "version": "1.16.0",
+        "arch": "x86_64",
+        "description": "Linux application sandboxing and distribution framework (Flathub)",
+        "deps": [
+          "glibc",
+          "glib",
+          "ostree",
+          "bubblewrap",
+          "xdg-dbus-proxy",
+          "libseccomp",
+          "libarchive",
+          "json-glib",
+          "appstream",
+          "curl",
+          "fuse3",
+          "gpgme",
+          "dbus"
+        ],
+        "makedeps": [],
+        "installed_size": 8870724,
+        "binary_url": "https://repo.slickos.org/flatpak-1.16.0-x86_64.ynk",
+        "binary_sha256": "16cc8575cb6369710fd2e86e94b493254d11cc81795f48a2788c16389ae80a57",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/flatpak/pkg.toml"
+      }
+    ],
+    "fontconfig": [
+      {
+        "name": "fontconfig",
+        "version": "2.18.4",
+        "arch": "x86_64",
+        "description": "Library for configuring and customizing font access",
+        "deps": [
+          "glibc",
+          "expat",
+          "freetype",
+          "libintl"
+        ],
+        "makedeps": [],
+        "installed_size": 1030287,
+        "binary_url": "https://repo.slickos.org/fontconfig-2.18.4-x86_64.ynk",
+        "binary_sha256": "1d586a42d56bf1990457e637ffae653c2555500bc6095a78938a47c5e9355aad",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/fontconfig/pkg.toml"
+      }
+    ],
+    "foot": [
+      {
+        "name": "foot",
+        "version": "1.28.0",
+        "arch": "x86_64",
+        "description": "Fast, lightweight Wayland terminal emulator",
+        "deps": [
+          "glibc",
+          "fcft",
+          "fontconfig",
+          "freetype",
+          "libxkbcommon",
+          "pixman",
+          "utf8proc",
+          "wayland",
+          "dejavu-fonts"
+        ],
+        "makedeps": [],
+        "installed_size": 806434,
+        "binary_url": "https://repo.slickos.org/foot-1.28.0-x86_64.ynk",
+        "binary_sha256": "22c30e3525c32a59f5749b65cec87b4a1dd8e6b6ee023c74c543582e870f5e8c",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/foot/pkg.toml"
+      }
+    ],
+    "freetype": [
+      {
+        "name": "freetype",
+        "version": "2.15.0",
+        "arch": "x86_64",
+        "description": "Font rendering library",
+        "deps": [
+          "glibc",
+          "libpng",
+          "zlib"
+        ],
+        "makedeps": [],
+        "installed_size": 1937705,
+        "binary_url": "https://repo.slickos.org/freetype-2.15.0-x86_64.ynk",
+        "binary_sha256": "cfeddc5c8453542cbfcf21a17cf00dcea6aa16397bda6e1419a60b5cb31ac3a9",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/freetype/pkg.toml"
+      }
+    ],
+    "fribidi": [
+      {
+        "name": "fribidi",
+        "version": "1.0.18",
+        "arch": "x86_64",
+        "description": "Free Implementation of the Unicode Bidirectional Algorithm",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 254155,
+        "binary_url": "https://repo.slickos.org/fribidi-1.0.18-x86_64.ynk",
+        "binary_sha256": "bdf18de47c758438bc88abbd920d69495fa9112d43f8b05a7959171b02d33cd9",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/fribidi/pkg.toml"
+      }
+    ],
+    "fuse3": [
+      {
+        "name": "fuse3",
+        "version": "3.18.3.1",
+        "arch": "x86_64",
+        "description": "Interface for userspace programs to export a filesystem to the Linux kernel",
+        "deps": [
+          "glibc",
+          "liburing",
+          "numactl"
+        ],
+        "makedeps": [],
+        "installed_size": 564811,
+        "binary_url": "https://repo.slickos.org/fuse3-3.18.3.1-x86_64.ynk",
+        "binary_sha256": "120f67fbc57dae7a77627aa7b5cbfb738b2ef1d965e40a142001cbeb9be1f32c",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/fuse3/pkg.toml"
+      }
+    ],
+    "gcc-libs": [
+      {
+        "name": "gcc-libs",
+        "version": "15.2.0.1",
+        "arch": "x86_64",
+        "description": "GNU C++ and GCC runtime shared libraries (libstdc++, libgcc_s, libgomp)",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 3486000,
+        "binary_url": "https://repo.slickos.org/gcc-libs-15.2.0.1-x86_64.ynk",
+        "binary_sha256": "920fc13b1e54a11e0e783f72d7462cf3486347786b04c09fb803a2c08492a9b5",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/gcc-libs/pkg.toml"
+      }
+    ],
+    "gdk-pixbuf": [
+      {
+        "name": "gdk-pixbuf",
+        "version": "2.42.12",
+        "arch": "x86_64",
+        "description": "Image loading library for GTK",
+        "deps": [
+          "glibc",
+          "glib",
+          "libpng",
+          "libjpeg-turbo"
+        ],
+        "makedeps": [],
+        "installed_size": 2778128,
+        "binary_url": "https://repo.slickos.org/gdk-pixbuf-2.42.12-x86_64.ynk",
+        "binary_sha256": "9ce4376dca86d65c0564769c575e488591eec97489055437297504940c8aa6f7",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/gdk-pixbuf/pkg.toml"
+      }
+    ],
+    "git": [
+      {
+        "name": "git",
+        "version": "2.49.0.1",
+        "arch": "x86_64",
+        "description": "Fast distributed version control system",
+        "deps": [
+          "glibc",
+          "curl",
+          "openssl",
+          "zlib",
+          "expat",
+          "pcre2"
+        ],
+        "makedeps": [],
+        "installed_size": 27650926,
+        "binary_url": "https://repo.slickos.org/git-2.49.0.1-x86_64.ynk",
+        "binary_sha256": "b71e5dcead26dca5504b341e931e885f178aabe29e6949c7bf65c999aa3ea3bd",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/git/pkg.toml"
+      }
+    ],
+    "glib": [
+      {
+        "name": "glib",
+        "version": "2.90.3",
+        "arch": "x86_64",
+        "description": "Low-level core library for GNOME/GTK/Pango",
+        "deps": [
+          "glibc",
+          "libffi",
+          "libintl",
+          "pcre2",
+          "zlib"
+        ],
+        "makedeps": [],
+        "installed_size": 20047449,
+        "binary_url": "https://repo.slickos.org/glib-2.90.3-x86_64.ynk",
+        "binary_sha256": "a5a5035f82db5fa7159d505fc9a409cb320830f70454252d2ffa000f7bec99a2",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/glib/pkg.toml"
+      }
+    ],
+    "glibc": [
+      {
+        "name": "glibc",
+        "version": "2.44",
+        "arch": "x86_64",
+        "description": "GNU C Library (glibc runtime, dynamic linker, and headers)",
+        "deps": [],
+        "makedeps": [],
+        "installed_size": 37726648,
+        "binary_url": "https://repo.slickos.org/glibc-2.44-x86_64.ynk",
+        "binary_sha256": "ca030f06636fec46c2b1b6239710f5bf9a1805dcfeffa620d42873170f6ed350",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/glibc/pkg.toml"
+      }
+    ],
+    "gnupg": [
+      {
+        "name": "gnupg",
+        "version": "2.4.7.1",
+        "arch": "x86_64",
+        "description": "GNU Privacy Guard (OpenPGP implementation)",
+        "deps": [
+          "glibc",
+          "libgpg-error",
+          "libgcrypt",
+          "libassuan",
+          "libksba",
+          "npth",
+          "zlib"
+        ],
+        "makedeps": [
+          "libgpg-error",
+          "libgcrypt",
+          "libassuan",
+          "libksba",
+          "npth",
+          "zlib"
+        ],
+        "installed_size": 21033420,
+        "binary_url": "https://repo.slickos.org/gnupg-2.4.7.1-x86_64.ynk",
+        "binary_sha256": "b98d1ccd273c45ed47c6bbc36773bceaccc98abd2085435ec5e8bad4a963ed9c",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/gnupg/pkg.toml"
+      }
+    ],
+    "gpgme": [
+      {
+        "name": "gpgme",
+        "version": "2.3.1",
+        "arch": "x86_64",
+        "description": "C wrapper library for GnuPG (libgpgme.so.45)",
+        "deps": [
+          "glibc",
+          "libgpg-error",
+          "libassuan",
+          "gnupg"
+        ],
+        "makedeps": [],
+        "installed_size": 443145,
+        "binary_url": "https://repo.slickos.org/gpgme-2.3.1-x86_64.ynk",
+        "binary_sha256": "890df26386046ba3a5b676ae3a212d5c9af26e4baa4881364b42a2ed8b359713",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/gpgme/pkg.toml"
+      }
+    ],
+    "graphene": [
+      {
+        "name": "graphene",
+        "version": "1.10.8",
+        "arch": "x86_64",
+        "description": "Thin layer of graphic data types",
+        "deps": [
+          "glibc",
+          "glib"
+        ],
+        "makedeps": [],
+        "installed_size": 408906,
+        "binary_url": "https://repo.slickos.org/graphene-1.10.8-x86_64.ynk",
+        "binary_sha256": "336d8166fece34182699f5401dc562669cc5628a2780b0493e649e25bd14b03d",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/graphene/pkg.toml"
+      }
+    ],
+    "grub": [
+      {
+        "name": "grub",
+        "version": "2.12",
+        "arch": "x86_64",
+        "description": "GNU GRUB2 bootloader (UEFI x86_64)",
+        "deps": [
+          "glibc",
+          "xz",
+          "dosfstools",
+          "efibootmgr"
+        ],
+        "makedeps": [
+          "xz"
+        ],
+        "installed_size": 44803686,
+        "binary_url": "https://repo.slickos.org/grub-2.12-x86_64.ynk",
+        "binary_sha256": "97b5283300af72e1f09ef668c33b8335d060bcff31199b3c875e00a8bdd043e9",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/grub/pkg.toml"
+      }
+    ],
+    "gtk4": [
+      {
+        "name": "gtk4",
+        "version": "4.16.12",
+        "arch": "x86_64",
+        "description": "Multi-platform toolkit for creating graphical user interfaces (Wayland)",
+        "deps": [
+          "glibc",
+          "glib",
+          "cairo",
+          "pango",
+          "gdk-pixbuf",
+          "graphene",
+          "libepoxy",
+          "libxkbcommon",
+          "wayland",
+          "wayland-protocols",
+          "harfbuzz",
+          "fribidi",
+          "fontconfig",
+          "libpng",
+          "libjpeg-turbo"
+        ],
+        "makedeps": [],
+        "installed_size": 42339111,
+        "binary_url": "https://repo.slickos.org/gtk4-4.16.12-x86_64.ynk",
+        "binary_sha256": "903656f3eb17ad0ac3e1c373adea93a529ea62c0e23716fb6d44ad97f2128163",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/gtk4/pkg.toml"
+      }
+    ],
+    "gtk4-layer-shell": [
+      {
+        "name": "gtk4-layer-shell",
+        "version": "1.0.4",
+        "arch": "x86_64",
+        "description": "Library to create desktop shell components for Wayland using GTK4",
+        "deps": [
+          "glibc",
+          "gtk4",
+          "wayland",
+          "wayland-protocols"
+        ],
+        "makedeps": [],
+        "installed_size": 68877,
+        "binary_url": "https://repo.slickos.org/gtk4-layer-shell-1.0.4-x86_64.ynk",
+        "binary_sha256": "6b853a23b4545e6c824e8956fce54cb355ba71088a709cb8ee2b7e4e472cfa78",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/gtk4-layer-shell/pkg.toml"
+      }
+    ],
+    "harfbuzz": [
+      {
+        "name": "harfbuzz",
+        "version": "15.2.0",
+        "arch": "x86_64",
+        "description": "OpenType text shaping engine",
+        "deps": [
+          "glibc",
+          "freetype",
+          "glib"
+        ],
+        "makedeps": [],
+        "installed_size": 7627811,
+        "binary_url": "https://repo.slickos.org/harfbuzz-15.2.0-x86_64.ynk",
+        "binary_sha256": "73d33f604900ee3664b608be0562455b1b5521779f946d20ae920894b89d0880",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/harfbuzz/pkg.toml"
+      }
+    ],
+    "htop": [
+      {
+        "name": "htop",
+        "version": "3.4.1",
+        "arch": "x86_64",
+        "description": "Interactive process viewer",
+        "deps": [
+          "glibc",
+          "ncurses"
+        ],
+        "makedeps": [],
+        "installed_size": 1694090,
+        "binary_url": "https://repo.slickos.org/htop-3.4.1-x86_64.ynk",
+        "binary_sha256": "7fbd5530d843d66fc1a734200b991f26789e1f62bd84eaa44202d113937765ac",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/htop/pkg.toml"
+      }
+    ],
+    "inih": [
+      {
+        "name": "inih",
+        "version": "58",
+        "arch": "x86_64",
+        "description": "Simple .INI file parser in C",
+        "deps": [
+          "glibc",
+          "gcc-libs"
+        ],
+        "makedeps": [],
+        "installed_size": 59845,
+        "binary_url": "https://repo.slickos.org/inih-58-x86_64.ynk",
+        "binary_sha256": "3e7f560c65d6d78c5e66a2cc7b49d40650be761046d4863180c2731cf5832667",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/inih/pkg.toml"
+      }
+    ],
+    "iwd": [
+      {
+        "name": "iwd",
+        "version": "3.0",
+        "arch": "x86_64",
+        "description": "iNet Wireless Daemon (Wi-Fi management and iwctl)",
+        "deps": [
+          "glibc",
+          "ell",
+          "dbus",
+          "readline"
+        ],
+        "makedeps": [
+          "ell",
+          "dbus",
+          "readline"
+        ],
+        "installed_size": 2309215,
+        "binary_url": "https://repo.slickos.org/iwd-3.0-x86_64.ynk",
+        "binary_sha256": "82c963730daf71dea6830b3b1f44b72f0135df4e87a74e339991b7ab35908d3b",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/iwd/pkg.toml"
+      }
+    ],
+    "jbigkit": [
+      {
+        "name": "jbigkit",
+        "version": "2.1",
+        "arch": "x86_64",
+        "description": "Data compression library/utilities for bi-level high-resolution images",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 80968,
+        "binary_url": "https://repo.slickos.org/jbigkit-2.1-x86_64.ynk",
+        "binary_sha256": "5042fad2628c3b90f0f5f8de679d5eb343966743a6202d3d52c9864110767e39",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/jbigkit/pkg.toml"
+      }
+    ],
+    "json-glib": [
+      {
+        "name": "json-glib",
+        "version": "1.10.6",
+        "arch": "x86_64",
+        "description": "JSON serialization and parsing library for GLib",
+        "deps": [
+          "glibc",
+          "glib"
+        ],
+        "makedeps": [],
+        "installed_size": 694534,
+        "binary_url": "https://repo.slickos.org/json-glib-1.10.6-x86_64.ynk",
+        "binary_sha256": "cc2426474d52d56a4d03afe520703784d7eeb3afcc1921fbbfe86bb55ae0736d",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/json-glib/pkg.toml"
+      }
+    ],
+    "lcms2": [
+      {
+        "name": "lcms2",
+        "version": "2.18",
+        "arch": "x86_64",
+        "description": "Small-footprint color management engine",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 439392,
+        "binary_url": "https://repo.slickos.org/lcms2-2.18-x86_64.ynk",
+        "binary_sha256": "b52777e7fe0cb76a66d3c9c5fb53b445f3122b24330cb0ef2effebaaf0907797",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/lcms2/pkg.toml"
+      }
+    ],
+    "libarchive": [
+      {
+        "name": "libarchive",
+        "version": "3.8.11.1",
+        "arch": "x86_64",
+        "description": "Multi-format archive and compression library",
+        "deps": [
+          "glibc",
+          "acl",
+          "zlib",
+          "bzip2",
+          "xz",
+          "zstd",
+          "lz4",
+          "openssl",
+          "expat"
+        ],
+        "makedeps": [],
+        "installed_size": 1154889,
+        "binary_url": "https://repo.slickos.org/libarchive-3.8.11.1-x86_64.ynk",
+        "binary_sha256": "acd57e18817d0059d9d93f64e6a5a364cd55b4adb70ccccda3c467caa012aa0a",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libarchive/pkg.toml"
+      }
+    ],
+    "libassuan": [
+      {
+        "name": "libassuan",
+        "version": "3.0.2.1",
+        "arch": "x86_64",
+        "description": "IPC library used by some GnuPG related software",
+        "deps": [
+          "glibc",
+          "libgpg-error"
+        ],
+        "makedeps": [],
+        "installed_size": 104335,
+        "binary_url": "https://repo.slickos.org/libassuan-3.0.2.1-x86_64.ynk",
+        "binary_sha256": "38b724515700d63c3a61fc6751d71f4d4d66d0b5d5aba6297601f05e0e94b057",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libassuan/pkg.toml"
+      }
+    ],
+    "libcap": [
+      {
+        "name": "libcap",
+        "version": "2.75",
+        "arch": "x86_64",
+        "description": "POSIX 1003.1e capabilities library",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 169069,
+        "binary_url": "https://repo.slickos.org/libcap-2.75-x86_64.ynk",
+        "binary_sha256": "d7a867c6d6d221588bdf88341d7e442d098a45df0afd9b64d62545051de3a6b6",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libcap/pkg.toml"
+      }
+    ],
+    "libdatrie": [
+      {
+        "name": "libdatrie",
+        "version": "0.2.14",
+        "arch": "x86_64",
+        "description": "Implementation of double-array structure for representing trie",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 30672,
+        "binary_url": "https://repo.slickos.org/libdatrie-0.2.14-x86_64.ynk",
+        "binary_sha256": "da83fdd23c7ddcc9a74c49097b3ffffaf51f44f9369afd07f6e8e090d4feb3e8",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libdatrie/pkg.toml"
+      }
+    ],
+    "libdeflate": [
+      {
+        "name": "libdeflate",
+        "version": "1.25",
+        "arch": "x86_64",
+        "description": "Heavily optimized library for DEFLATE/zlib/gzip compression and decompression",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 92064,
+        "binary_url": "https://repo.slickos.org/libdeflate-1.25-x86_64.ynk",
+        "binary_sha256": "04dcd1de999989ec4ccc95e5fb7bf7688c0810bfe6e34b7e1d807f85d4e050f0",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libdeflate/pkg.toml"
+      }
+    ],
+    "libdisplay-info": [
+      {
+        "name": "libdisplay-info",
+        "version": "0.4.0",
+        "arch": "x86_64",
+        "description": "EDID and DisplayID library",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 446599,
+        "binary_url": "https://repo.slickos.org/libdisplay-info-0.4.0-x86_64.ynk",
+        "binary_sha256": "df6cdb3c7ab9bdb69f03a5a3f5df6f2fd9a30377602ab05577f3937f7e564d49",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libdisplay-info/pkg.toml"
+      }
+    ],
+    "libdrm": [
+      {
+        "name": "libdrm",
+        "version": "2.4.134",
+        "arch": "x86_64",
+        "description": "Userspace interface to kernel DRM services",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 1258607,
+        "binary_url": "https://repo.slickos.org/libdrm-2.4.134-x86_64.ynk",
+        "binary_sha256": "e5a3d36c87696c1965ee27cdfc83e9ed3b5e4f42af8934c1c4df83a465b08fb1",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libdrm/pkg.toml"
+      }
+    ],
+    "libepoxy": [
+      {
+        "name": "libepoxy",
+        "version": "1.5.10",
+        "arch": "x86_64",
+        "description": "Library for handling OpenGL function pointer management",
+        "deps": [
+          "glibc",
+          "mesa"
+        ],
+        "makedeps": [],
+        "installed_size": 3261428,
+        "binary_url": "https://repo.slickos.org/libepoxy-1.5.10-x86_64.ynk",
+        "binary_sha256": "de892b16f5ea1a07c44633fd9702646854c56490859bceb8d2f6e18d0a35d523",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libepoxy/pkg.toml"
+      }
+    ],
+    "libevdev": [
+      {
+        "name": "libevdev",
+        "version": "1.14.0",
+        "arch": "x86_64",
+        "description": "Wrapper library for evdev devices",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 291423,
+        "binary_url": "https://repo.slickos.org/libevdev-1.14.0-x86_64.ynk",
+        "binary_sha256": "7e956b5dc7127e2b934fa6d1d068b4c36b58308f6d7f829456d9a2b7613267c2",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libevdev/pkg.toml"
+      }
+    ],
+    "libffi": [
+      {
+        "name": "libffi",
+        "version": "3.8.3",
+        "arch": "x86_64",
+        "description": "Portable foreign function interface library",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 127416,
+        "binary_url": "https://repo.slickos.org/libffi-3.8.3-x86_64.ynk",
+        "binary_sha256": "e46791ae0cc9c3607d0a94e1beb3ba0f6c83c6d1a12384732adde43c8ea72033",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libffi/pkg.toml"
+      }
+    ],
+    "libgcrypt": [
+      {
+        "name": "libgcrypt",
+        "version": "1.11.0",
+        "arch": "x86_64",
+        "description": "General purpose cryptographic library based on GnuPG",
+        "deps": [
+          "glibc",
+          "libgpg-error"
+        ],
+        "makedeps": [
+          "libgpg-error"
+        ],
+        "installed_size": 6459340,
+        "binary_url": "https://repo.slickos.org/libgcrypt-1.11.0-x86_64.ynk",
+        "binary_sha256": "50446b690b0d99bcb294a798cd77ec790594a5923922e0fa1bcbfd7b0e77becc",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libgcrypt/pkg.toml"
+      }
+    ],
+    "libglvnd": [
+      {
+        "name": "libglvnd",
+        "version": "1.7.0",
+        "arch": "x86_64",
+        "description": "The GL Vendor-Neutral Dispatch library (libEGL, libGLESv2, libGL)",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 1202288,
+        "binary_url": "https://repo.slickos.org/libglvnd-1.7.0-x86_64.ynk",
+        "binary_sha256": "e503dbb41c1086b69505a2ada451692e7e1512f055be9910972de908822e75bd",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libglvnd/pkg.toml"
+      }
+    ],
+    "libgpg-error": [
+      {
+        "name": "libgpg-error",
+        "version": "1.51.1",
+        "arch": "x86_64",
+        "description": "Support library for libgcrypt",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 265699,
+        "binary_url": "https://repo.slickos.org/libgpg-error-1.51.1-x86_64.ynk",
+        "binary_sha256": "dc70b457eec0763612e7b9f6d8e4aeac50c58f6ea211e27e16f484c52e686596",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libgpg-error/pkg.toml"
+      }
+    ],
+    "libgudev": [
+      {
+        "name": "libgudev",
+        "version": "238",
+        "arch": "x86_64",
+        "description": "GObject bindings for libudev",
+        "deps": [
+          "glibc",
+          "glib",
+          "eudev"
+        ],
+        "makedeps": [],
+        "installed_size": 65050,
+        "binary_url": "https://repo.slickos.org/libgudev-238-x86_64.ynk",
+        "binary_sha256": "ea295a58ec5ad7acb854de320d3d314bba4b7bfceec98841a1299dc799421b32",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libgudev/pkg.toml"
+      }
+    ],
+    "libinput": [
+      {
+        "name": "libinput",
+        "version": "1.33.1",
+        "arch": "x86_64",
+        "description": "Input device management and event handling library",
+        "deps": [
+          "glibc",
+          "eudev",
+          "libevdev",
+          "mtdev"
+        ],
+        "makedeps": [],
+        "installed_size": 2298334,
+        "binary_url": "https://repo.slickos.org/libinput-1.33.1-x86_64.ynk",
+        "binary_sha256": "0d7ac9f20b4338e426fbcd67887069f62b7505031034a5a2364011226f7282c9",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libinput/pkg.toml"
+      }
+    ],
+    "libintl": [
+      {
+        "name": "libintl",
+        "version": "0.24.1",
+        "arch": "x86_64",
+        "description": "GNU gettext runtime library (libintl)",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 0,
+        "binary_url": "https://repo.slickos.org/libintl-0.24.1-x86_64.ynk",
+        "binary_sha256": "8219c6bf022c43c441b151cc3aa230c4581226ebd22ade99dac8274f82ede203",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libintl/pkg.toml"
+      }
+    ],
+    "libjpeg-turbo": [
+      {
+        "name": "libjpeg-turbo",
+        "version": "3.1.0.1",
+        "arch": "x86_64",
+        "description": "JPEG image codec with SIMD acceleration",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 3034934,
+        "binary_url": "https://repo.slickos.org/libjpeg-turbo-3.1.0.1-x86_64.ynk",
+        "binary_sha256": "8dbdb7f6c7e7ff0532a33726e430558e4b6faba98d407c964f38071912fccb62",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libjpeg-turbo/pkg.toml"
+      }
+    ],
+    "libksba": [
+      {
+        "name": "libksba",
+        "version": "1.6.7",
+        "arch": "x86_64",
+        "description": "CMS and X.509 access library for GnuPG",
+        "deps": [
+          "glibc",
+          "libgpg-error"
+        ],
+        "makedeps": [
+          "libgpg-error"
+        ],
+        "installed_size": 1296830,
+        "binary_url": "https://repo.slickos.org/libksba-1.6.7-x86_64.ynk",
+        "binary_sha256": "fb103171961ce6fadc532da03796c5644b448c36eef6a140be085af815df6f22",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libksba/pkg.toml"
+      }
+    ],
+    "libliftoff": [
+      {
+        "name": "libliftoff",
+        "version": "0.5.0",
+        "arch": "x86_64",
+        "description": "Lightweight KMS plane library",
+        "deps": [
+          "glibc",
+          "libdrm"
+        ],
+        "makedeps": [],
+        "installed_size": 47656,
+        "binary_url": "https://repo.slickos.org/libliftoff-0.5.0-x86_64.ynk",
+        "binary_sha256": "f5f2c797babea16fd133bbc8edbefe7c1fa24b90e240cab3c1af2721c4fe5c95",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libliftoff/pkg.toml"
+      }
+    ],
+    "libpciaccess": [
+      {
+        "name": "libpciaccess",
+        "version": "0.19.1",
+        "arch": "x86_64",
+        "description": "Generic PCI access library",
+        "deps": [
+          "glibc",
+          "zlib"
+        ],
+        "makedeps": [],
+        "installed_size": 71477,
+        "binary_url": "https://repo.slickos.org/libpciaccess-0.19.1-x86_64.ynk",
+        "binary_sha256": "70e40663ef941b99ded228ccaed5f8bbff2032e4307249ab52199474faef1182",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libpciaccess/pkg.toml"
+      }
+    ],
+    "libpng": [
+      {
+        "name": "libpng",
+        "version": "1.6.44",
+        "arch": "x86_64",
+        "description": "PNG reference library",
+        "deps": [
+          "glibc",
+          "zlib"
+        ],
+        "makedeps": [],
+        "installed_size": 1481132,
+        "binary_url": "https://repo.slickos.org/libpng-1.6.44-x86_64.ynk",
+        "binary_sha256": "4037aa5e977bdf6ee60a9b80c3c3fc4ceb6627ef026f877cc24411cd75963b97",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libpng/pkg.toml"
+      }
+    ],
+    "libseccomp": [
+      {
+        "name": "libseccomp",
+        "version": "2.6.0",
+        "arch": "x86_64",
+        "description": "Enhanced seccomp library",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 646802,
+        "binary_url": "https://repo.slickos.org/libseccomp-2.6.0-x86_64.ynk",
+        "binary_sha256": "153d32d27c61227fc4a8dc9dd312ab9fe875759d18a806a62b62d49f5afd14c6",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libseccomp/pkg.toml"
+      }
+    ],
+    "libthai": [
+      {
+        "name": "libthai",
+        "version": "0.1.30",
+        "arch": "x86_64",
+        "description": "Thai language support routines",
+        "deps": [
+          "glibc",
+          "libdatrie"
+        ],
+        "makedeps": [],
+        "installed_size": 40000,
+        "binary_url": "https://repo.slickos.org/libthai-0.1.30-x86_64.ynk",
+        "binary_sha256": "5f4fdfa1abbfa222eb780d5b3e004743bb248a2fd77053e95b33859cc70313ac",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libthai/pkg.toml"
+      }
+    ],
+    "libtiff": [
+      {
+        "name": "libtiff",
+        "version": "4.7.1",
+        "arch": "x86_64",
+        "description": "Library for manipulation of TIFF images",
+        "deps": [
+          "glibc",
+          "libjpeg-turbo",
+          "libdeflate",
+          "jbigkit",
+          "libwebp",
+          "xz",
+          "zlib",
+          "zstd"
+        ],
+        "makedeps": [],
+        "installed_size": 634872,
+        "binary_url": "https://repo.slickos.org/libtiff-4.7.1-x86_64.ynk",
+        "binary_sha256": "3ce957e4b1aa9c052aa301bb65576cce84d413e8d7e13a1bc310064dae7b0bb8",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libtiff/pkg.toml"
+      }
+    ],
+    "libunwind": [
+      {
+        "name": "libunwind",
+        "version": "1.8.3",
+        "arch": "x86_64",
+        "description": "Portable and efficient C programming interface (API) to determine the call-chain of a program",
+        "deps": [
+          "glibc",
+          "xz"
+        ],
+        "makedeps": [],
+        "installed_size": 205168,
+        "binary_url": "https://repo.slickos.org/libunwind-1.8.3-x86_64.ynk",
+        "binary_sha256": "9c8ceb9e9e8e68ea3dae91a3a4121196013e0abc58379dd57368ef80c149716a",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libunwind/pkg.toml"
+      }
+    ],
+    "liburing": [
+      {
+        "name": "liburing",
+        "version": "2.14",
+        "arch": "x86_64",
+        "description": "Linux-native io_uring I/O access library",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 80488,
+        "binary_url": "https://repo.slickos.org/liburing-2.14-x86_64.ynk",
+        "binary_sha256": "7677f847115fae9fe8185d0952d5777685a01418b0bdf26d5c94ae2ed128aae0",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/liburing/pkg.toml"
+      }
+    ],
+    "libwebp": [
+      {
+        "name": "libwebp",
+        "version": "1.6.0",
+        "arch": "x86_64",
+        "description": "WebP library and conversion tools",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 944080,
+        "binary_url": "https://repo.slickos.org/libwebp-1.6.0-x86_64.ynk",
+        "binary_sha256": "85407fe76ec98cda516cdd417e676ba42d7beb5dfe2b1e432f103f237f00bc55",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libwebp/pkg.toml"
+      }
+    ],
+    "libxcrypt": [
+      {
+        "name": "libxcrypt",
+        "version": "4.5.2",
+        "arch": "x86_64",
+        "description": "Modern library for one-way hashing of passwords (libcrypt.so.2)",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 174104,
+        "binary_url": "https://repo.slickos.org/libxcrypt-4.5.2-x86_64.ynk",
+        "binary_sha256": "bcb5310cdba31db858cdb1dea6b3776dca57cba867f039464c122444eff5948f",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libxcrypt/pkg.toml"
+      }
+    ],
+    "libxkbcommon": [
+      {
+        "name": "libxkbcommon",
+        "version": "1.13.3",
+        "arch": "x86_64",
+        "description": "Keyboard handling library for Wayland",
+        "deps": [
+          "glibc",
+          "wayland",
+          "wayland-protocols",
+          "xkeyboard-config"
+        ],
+        "makedeps": [],
+        "installed_size": 1284537,
+        "binary_url": "https://repo.slickos.org/libxkbcommon-1.13.3-x86_64.ynk",
+        "binary_sha256": "4b730b73351a5598c5ce2c4a3f0caa61b92b0aa4c31db9119d8bf43d8ac3aebc",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libxkbcommon/pkg.toml"
+      }
+    ],
+    "libxml2": [
+      {
+        "name": "libxml2",
+        "version": "2.15.4",
+        "arch": "x86_64",
+        "description": "XML C parser and toolkit",
+        "deps": [
+          "glibc",
+          "zlib"
+        ],
+        "makedeps": [],
+        "installed_size": 2182186,
+        "binary_url": "https://repo.slickos.org/libxml2-2.15.4-x86_64.ynk",
+        "binary_sha256": "41a721b11e92d1c9767060f91b2066fc78e25f8d797a149d298603926a9004c4",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libxml2/pkg.toml"
+      }
+    ],
+    "libxmlb": [
+      {
+        "name": "libxmlb",
+        "version": "0.3.22",
+        "arch": "x86_64",
+        "description": "Library to help create and query binary XML blobs",
+        "deps": [
+          "glibc",
+          "glib",
+          "zstd"
+        ],
+        "makedeps": [],
+        "installed_size": 303414,
+        "binary_url": "https://repo.slickos.org/libxmlb-0.3.22-x86_64.ynk",
+        "binary_sha256": "a69ccb8727435bfbd2b3503ac4ff01bdedae34c985418db9063794fe4e8049f0",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libxmlb/pkg.toml"
+      }
+    ],
+    "libyaml": [
+      {
+        "name": "libyaml",
+        "version": "0.2.5",
+        "arch": "x86_64",
+        "description": "YAML 1.1 parser and emitter library",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 483131,
+        "binary_url": "https://repo.slickos.org/libyaml-0.2.5-x86_64.ynk",
+        "binary_sha256": "2af2ef302e629eac5467732143e2ec7f6fb957b6d7eb076c440acfb57e0647c8",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libyaml/pkg.toml"
+      }
+    ],
+    "linux-firmware-gpu": [
+      {
+        "name": "linux-firmware-gpu",
+        "version": "20250211",
+        "arch": "x86_64",
+        "description": "Linux kernel firmware for Intel (i915/xe) and AMD (amdgpu/radeon) GPUs",
+        "deps": [],
+        "makedeps": [],
+        "installed_size": 145314182,
+        "binary_url": "https://repo.slickos.org/linux-firmware-gpu-20250211-x86_64.ynk",
+        "binary_sha256": "467bdb4332d70be728220980bd9c4b0178b1da02af4c593326a5b9780debb660",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/linux-firmware-gpu/pkg.toml"
+      }
+    ],
+    "linux-firmware-wireless": [
+      {
+        "name": "linux-firmware-wireless",
+        "version": "20250211.1",
+        "arch": "x86_64",
+        "description": "Linux kernel firmware for Wi-Fi and Bluetooth adapters",
+        "deps": [],
+        "makedeps": [],
+        "installed_size": 439731473,
+        "binary_url": "https://repo.slickos.org/linux-firmware-wireless-20250211.1-x86_64.ynk",
+        "binary_sha256": "8638b2f3e1f316c991eeafca14b29f1430d9e15d9e5513a88110c6d5644b098d",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/linux-firmware-wireless/pkg.toml"
+      }
+    ],
+    "lm-sensors": [
+      {
+        "name": "lm-sensors",
+        "version": "3.6.2",
+        "arch": "x86_64",
+        "description": "Collection of user space tools for general SMBus access and hardware monitoring",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 63480,
+        "binary_url": "https://repo.slickos.org/lm-sensors-3.6.2-x86_64.ynk",
+        "binary_sha256": "998fdf457325564207667feb3bc9a33218686c139b4c596badcb4e71d74bc105",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/lm-sensors/pkg.toml"
+      }
+    ],
+    "lua": [
+      {
+        "name": "lua",
+        "version": "5.4.7",
+        "arch": "x86_64",
+        "description": "Lightweight, embeddable scripting language",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 912939,
+        "binary_url": "https://repo.slickos.org/lua-5.4.7-x86_64.ynk",
+        "binary_sha256": "3fa23f673f625ff8ed8c5c6e9c79eb0fe8d505df2434fbe400d84a9b715f0796",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/lua/pkg.toml"
+      }
+    ],
+    "lz4": [
+      {
+        "name": "lz4",
+        "version": "1.10.0",
+        "arch": "x86_64",
+        "description": "Extremely fast compression algorithm (liblz4)",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 174024,
+        "binary_url": "https://repo.slickos.org/lz4-1.10.0-x86_64.ynk",
+        "binary_sha256": "d583e8f7cab5f2e052d381a5e423b1b80fb5bb2b041daaeb8ecf6b0f955a9307",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/lz4/pkg.toml"
+      }
+    ],
+    "lzo": [
+      {
+        "name": "lzo",
+        "version": "2.10",
+        "arch": "x86_64",
+        "description": "Portable lossless data compression library",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 128888,
+        "binary_url": "https://repo.slickos.org/lzo-2.10-x86_64.ynk",
+        "binary_sha256": "4beb47683aa983967db7c440067aad76eab0c512e7c4ab0dfa4ffb0f0c865752",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/lzo/pkg.toml"
+      }
+    ],
+    "mesa": [
+      {
+        "name": "mesa",
+        "version": "26.3.2",
+        "arch": "x86_64",
+        "description": "OpenGL, GLES, EGL, and GBM graphics library",
+        "deps": [
+          "glibc",
+          "gcc-libs",
+          "expat",
+          "libdrm",
+          "libpciaccess",
+          "wayland",
+          "zlib",
+          "zstd"
+        ],
+        "makedeps": [],
+        "installed_size": 24230539,
+        "binary_url": "https://repo.slickos.org/mesa-26.3.2-x86_64.ynk",
+        "binary_sha256": "935f2c5fbd15d180ef1add53009532c7acf2f417cb79d633dbd3fe17829592f4",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/mesa/pkg.toml"
+      }
+    ],
+    "mtdev": [
+      {
+        "name": "mtdev",
+        "version": "1.1.7",
+        "arch": "x86_64",
+        "description": "Multitouch protocol translation library",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 116560,
+        "binary_url": "https://repo.slickos.org/mtdev-1.1.7-x86_64.ynk",
+        "binary_sha256": "9e3a2068af4cfb215ee1327f3633970238ebf0bf918057a30eb70c77f6474125",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/mtdev/pkg.toml"
+      }
+    ],
+    "nano": [
+      {
+        "name": "nano",
+        "version": "8.3",
+        "arch": "x86_64",
+        "description": "Small, friendly text editor",
+        "deps": [
+          "glibc",
+          "ncurses"
+        ],
+        "makedeps": [],
+        "installed_size": 1407123,
+        "binary_url": "https://repo.slickos.org/nano-8.3-x86_64.ynk",
+        "binary_sha256": "ec8f185bd76dbf0c6f67ea0568dbc89976860cfc4d6cec39d98b366ee7697d9c",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/nano/pkg.toml"
+      }
+    ],
+    "ncurses": [
+      {
+        "name": "ncurses",
+        "version": "6.5",
+        "arch": "x86_64",
+        "description": "System V Release 4.0 curses emulation library",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 5672013,
+        "binary_url": "https://repo.slickos.org/ncurses-6.5-x86_64.ynk",
+        "binary_sha256": "686df97073043a1716051dd678b761ec7273b7448892ef9dd5f48bfb7883144d",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/ncurses/pkg.toml"
+      }
+    ],
+    "npth": [
+      {
+        "name": "npth",
+        "version": "1.8",
+        "arch": "x86_64",
+        "description": "New GNU Portable Threads library",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 80234,
+        "binary_url": "https://repo.slickos.org/npth-1.8-x86_64.ynk",
+        "binary_sha256": "515e360e350b5a0a3f2a6783d6363495f97607a8e1a45dc3d901a5c45fe1879a",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/npth/pkg.toml"
+      }
+    ],
+    "numactl": [
+      {
+        "name": "numactl",
+        "version": "2.0.19",
+        "arch": "x86_64",
+        "description": "Simple NUMA policy support",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 55632,
+        "binary_url": "https://repo.slickos.org/numactl-2.0.19-x86_64.ynk",
+        "binary_sha256": "08e7aa66b820da202b09305e00faa14f24fd986350bdfa11fa9ae32463eaf66d",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/numactl/pkg.toml"
+      }
+    ],
+    "opendoas": [
+      {
+        "name": "opendoas",
+        "version": "6.8.2",
+        "arch": "x86_64",
+        "description": "Minimalist sudo replacement (includes sudo symlink)",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 54887,
+        "binary_url": "https://repo.slickos.org/opendoas-6.8.2-x86_64.ynk",
+        "binary_sha256": "b2a8efb4e7313c859220a881fa392e797c26a67c7050c0d2293a585ae282fc23",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/opendoas/pkg.toml"
+      }
+    ],
+    "openssl": [
+      {
+        "name": "openssl",
+        "version": "4.1.1",
+        "arch": "x86_64",
+        "description": "The Open Source toolkit for Secure Sockets Layer and Transport Layer Security",
+        "deps": [
+          "glibc",
+          "zlib"
+        ],
+        "makedeps": [],
+        "installed_size": 17295960,
+        "binary_url": "https://repo.slickos.org/openssl-4.1.1-x86_64.ynk",
+        "binary_sha256": "37537891e6c675a568db820e45410650bd4a0dbb0f316c2fa00f4a1913bc02f2",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/openssl/pkg.toml"
+      }
+    ],
+    "ostree": [
+      {
+        "name": "ostree",
+        "version": "2025.1.1",
+        "arch": "x86_64",
+        "description": "Git for operating system binaries (used by Flatpak)",
+        "deps": [
+          "glibc",
+          "glib",
+          "curl",
+          "openssl",
+          "zlib",
+          "zstd",
+          "xz",
+          "libarchive",
+          "gpgme",
+          "fuse3",
+          "eudev"
+        ],
+        "makedeps": [],
+        "installed_size": 1801812,
+        "binary_url": "https://repo.slickos.org/ostree-2025.1.1-x86_64.ynk",
+        "binary_sha256": "0ce3e30a2fbe43f9bfcc43c3534b09d2277c8ba7c1261ab995caebba3a0fce47",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/ostree/pkg.toml"
+      }
+    ],
+    "pango": [
+      {
+        "name": "pango",
+        "version": "1.59.0",
+        "arch": "x86_64",
+        "description": "Library for layout and rendering of internationalized text",
+        "deps": [
+          "glibc",
+          "cairo",
+          "fontconfig",
+          "freetype",
+          "fribidi",
+          "glib",
+          "harfbuzz"
+        ],
+        "makedeps": [],
+        "installed_size": 1308268,
+        "binary_url": "https://repo.slickos.org/pango-1.59.0-x86_64.ynk",
+        "binary_sha256": "e769a8271090acc0fa554b5443192abbec1005e08f52e69a318cc183a4805e15",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/pango/pkg.toml"
+      }
+    ],
+    "pcre2": [
+      {
+        "name": "pcre2",
+        "version": "10.50",
+        "arch": "x86_64",
+        "description": "Perl Compatible Regular Expressions library",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 7007486,
+        "binary_url": "https://repo.slickos.org/pcre2-10.50-x86_64.ynk",
+        "binary_sha256": "9c788fbf91acc3c298cb0d2165fa06de40033da30fa1f00ebe88edaba0d1444c",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/pcre2/pkg.toml"
+      }
+    ],
+    "pipewire": [
+      {
+        "name": "pipewire",
+        "version": "1.2.7.1",
+        "arch": "x86_64",
+        "description": "Low-latency audio/video router and processor",
+        "deps": [
+          "glibc",
+          "glib",
+          "alsa-lib",
+          "systemd-libs",
+          "dbus",
+          "libffi"
+        ],
+        "makedeps": [],
+        "installed_size": 15473854,
+        "binary_url": "https://repo.slickos.org/pipewire-1.2.7.1-x86_64.ynk",
+        "binary_sha256": "24a536fd350a9445f743624a5ff6afc14d64462328b4905605bd012afe320661",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/pipewire/pkg.toml"
+      }
+    ],
+    "pixman": [
+      {
+        "name": "pixman",
+        "version": "0.46.4",
+        "arch": "x86_64",
+        "description": "Low-level pixel manipulation library",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 1291167,
+        "binary_url": "https://repo.slickos.org/pixman-0.46.4-x86_64.ynk",
+        "binary_sha256": "45e9c9264a781db27a863b945e7ec4ff6db1196520546ff4f3f7fc7bd3e3e168",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/pixman/pkg.toml"
+      }
+    ],
+    "readline": [
+      {
+        "name": "readline",
+        "version": "8.2",
+        "arch": "x86_64",
+        "description": "GNU Readline library for line-editing and history",
+        "deps": [
+          "glibc",
+          "ncurses"
+        ],
+        "makedeps": [
+          "ncurses"
+        ],
+        "installed_size": 1821133,
+        "binary_url": "https://repo.slickos.org/readline-8.2-x86_64.ynk",
+        "binary_sha256": "b70723b8416b25941c9e0e7abc6dbbc15244848506151758a95d36c3c74d3f0b",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/readline/pkg.toml"
+      }
+    ],
+    "seatd": [
+      {
+        "name": "seatd",
+        "version": "0.9.1",
+        "arch": "x86_64",
+        "description": "Minimal seat management daemon and libseat library",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 148832,
+        "binary_url": "https://repo.slickos.org/seatd-0.9.1-x86_64.ynk",
+        "binary_sha256": "f5bd8faf821f55fb28d7f0d141a75c244e5dac53aeac8bfad551a0a5db45aca3",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/seatd/pkg.toml"
+      }
+    ],
+    "spirv-tools": [
+      {
+        "name": "spirv-tools",
+        "version": "1.4.341",
+        "arch": "x86_64",
+        "description": "API and commands for processing SPIR-V modules",
+        "deps": [
+          "glibc",
+          "gcc-libs"
+        ],
+        "makedeps": [],
+        "installed_size": 7154808,
+        "binary_url": "https://repo.slickos.org/spirv-tools-1.4.341-x86_64.ynk",
+        "binary_sha256": "55a581571c8593ea7bcee18624cacaff000f94deaacde47ff26d08b86a91ea2c",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/spirv-tools/pkg.toml"
+      }
+    ],
+    "swaybg": [
+      {
+        "name": "swaybg",
+        "version": "1.2.1",
+        "arch": "x86_64",
+        "description": "Wallpaper tool for Wayland compositors",
+        "deps": [
+          "glibc",
+          "wayland",
+          "wayland-protocols",
+          "cairo"
+        ],
+        "makedeps": [],
+        "installed_size": 48360,
+        "binary_url": "https://repo.slickos.org/swaybg-1.2.1-x86_64.ynk",
+        "binary_sha256": "68731b9da2b3f2eecd4e153305aef494f8d1f8d1bff576a2c86b73960800e031",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/swaybg/pkg.toml"
+      }
+    ],
+    "systemd": [
+      {
+        "name": "systemd",
+        "version": "259.4.2",
+        "arch": "x86_64",
+        "description": "systemd init, udev, logind, PAM, and util-linux runtime for SlickOS",
+        "deps": [
+          "glibc",
+          "gcc-libs",
+          "libcap",
+          "libxcrypt",
+          "libseccomp",
+          "util-linux-libs",
+          "xz",
+          "lz4",
+          "openssl",
+          "zlib",
+          "systemd-libs"
+        ],
+        "makedeps": [],
+        "installed_size": 53063353,
+        "binary_url": "https://repo.slickos.org/systemd-259.4.2-x86_64.ynk",
+        "binary_sha256": "fe08e1117e4bf541cd06dc8227776d8a5ad1b8d90bc127dec1224f017809e6ba",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/systemd/pkg.toml"
+      }
+    ],
+    "systemd-libs": [
+      {
+        "name": "systemd-libs",
+        "version": "259.4",
+        "arch": "x86_64",
+        "description": "systemd client libraries (libsystemd)",
+        "deps": [
+          "glibc",
+          "gcc-libs"
+        ],
+        "makedeps": [],
+        "installed_size": 1345056,
+        "binary_url": "https://repo.slickos.org/systemd-libs-259.4-x86_64.ynk",
+        "binary_sha256": "430a6a7e297dc18e53aff127c0fe395cef1d2adf4b846a12d636dbf756b8e3d3",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/systemd-libs/pkg.toml"
+      }
+    ],
+    "tzdata": [
+      {
+        "name": "tzdata",
+        "version": "2025b",
+        "arch": "x86_64",
+        "description": "Time zone and daylight-saving time data",
+        "deps": [],
+        "makedeps": [],
+        "installed_size": 2582120,
+        "binary_url": "https://repo.slickos.org/tzdata-2025b-x86_64.ynk",
+        "binary_sha256": "6d9824417f32ab72d7320cdda69414b6bbcde27cfa983f9c21c32e79b2316a4b",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/tzdata/pkg.toml"
+      }
+    ],
+    "utf8proc": [
+      {
+        "name": "utf8proc",
+        "version": "2.12.0",
+        "arch": "x86_64",
+        "description": "Clean C library for processing UTF-8 Unicode data",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 759289,
+        "binary_url": "https://repo.slickos.org/utf8proc-2.12.0-x86_64.ynk",
+        "binary_sha256": "47b647a724846a35bcf99c62eb76cde45dd155b00e76f35ca3605b7bba85662c",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/utf8proc/pkg.toml"
+      }
+    ],
+    "util-linux-libs": [
+      {
+        "name": "util-linux-libs",
+        "version": "2.41.3.1",
+        "arch": "x86_64",
+        "description": "Shared runtime libraries from util-linux (libmount, libblkid, libuuid, libeconf)",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 671360,
+        "binary_url": "https://repo.slickos.org/util-linux-libs-2.41.3.1-x86_64.ynk",
+        "binary_sha256": "94807178079088a470602a44747fb67d436f41a5a3ccffa09b765d4d57b51ae7",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/util-linux-libs/pkg.toml"
+      }
+    ],
+    "wayfire": [
+      {
+        "name": "wayfire",
+        "version": "0.11.0",
+        "arch": "x86_64",
+        "description": "Modular and extensible Wayland compositor",
+        "deps": [
+          "glibc",
+          "gcc-libs",
+          "wlroots",
+          "wf-config",
+          "cairo",
+          "pango",
+          "libxml2",
+          "yyjson",
+          "libdisplay-info",
+          "libliftoff",
+          "libdrm",
+          "libinput",
+          "libxkbcommon",
+          "mesa",
+          "pixman",
+          "seatd",
+          "wayland",
+          "wayland-protocols"
+        ],
+        "makedeps": [],
+        "installed_size": 15386946,
+        "binary_url": "https://repo.slickos.org/wayfire-0.11.0-x86_64.ynk",
+        "binary_sha256": "b5fa7ae54987a60adc601650f2fe816712dd8709708e30cf00ca0ded1aa936b3",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/wayfire/pkg.toml"
+      }
+    ],
+    "wayland": [
+      {
+        "name": "wayland",
+        "version": "1.26.0",
+        "arch": "x86_64",
+        "description": "Wayland display server protocol and libraries",
+        "deps": [
+          "glibc",
+          "libffi",
+          "expat"
+        ],
+        "makedeps": [],
+        "installed_size": 984915,
+        "binary_url": "https://repo.slickos.org/wayland-1.26.0-x86_64.ynk",
+        "binary_sha256": "c56f6fbc9527d6cfae19b7a83796a1bda0b6a9fee298528530ba5ed29b61c596",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/wayland/pkg.toml"
+      }
+    ],
+    "wayland-protocols": [
+      {
+        "name": "wayland-protocols",
+        "version": "1.50",
+        "arch": "x86_64",
+        "description": "Specifications of extended Wayland protocols",
+        "deps": [
+          "wayland"
+        ],
+        "makedeps": [],
+        "installed_size": 1037959,
+        "binary_url": "https://repo.slickos.org/wayland-protocols-1.50-x86_64.ynk",
+        "binary_sha256": "52adead61c56480618fa7dbedd7233622aae01b7b0266e218576abff660675b3",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/wayland-protocols/pkg.toml"
+      }
+    ],
+    "wf-config": [
+      {
+        "name": "wf-config",
+        "version": "0.11.0",
+        "arch": "x86_64",
+        "description": "Configuration library for Wayfire",
+        "deps": [
+          "glibc",
+          "gcc-libs",
+          "libevdev",
+          "libxml2"
+        ],
+        "makedeps": [],
+        "installed_size": 723479,
+        "binary_url": "https://repo.slickos.org/wf-config-0.11.0-x86_64.ynk",
+        "binary_sha256": "6a4464c424f2adaebaf7f47a52258f7068d57c7f205e8f818fc50732080f71dc",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/wf-config/pkg.toml"
+      }
+    ],
+    "wireplumber": [
+      {
+        "name": "wireplumber",
+        "version": "0.5.8.2",
+        "arch": "x86_64",
+        "description": "Session and policy manager implementation for PipeWire",
+        "deps": [
+          "glibc",
+          "glib",
+          "pipewire",
+          "lua",
+          "systemd-libs"
+        ],
+        "makedeps": [],
+        "installed_size": 1985539,
+        "binary_url": "https://repo.slickos.org/wireplumber-0.5.8.2-x86_64.ynk",
+        "binary_sha256": "7fb6ce0834d18a9c5203cb01ec129a3c62928901886d533c4834a0d05157f469",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/wireplumber/pkg.toml"
+      }
+    ],
+    "wl-clipboard": [
+      {
+        "name": "wl-clipboard",
+        "version": "2.2.1",
+        "arch": "x86_64",
+        "description": "Command-line copy/paste utilities for Wayland",
+        "deps": [
+          "glibc",
+          "wayland",
+          "wayland-protocols"
+        ],
+        "makedeps": [],
+        "installed_size": 184516,
+        "binary_url": "https://repo.slickos.org/wl-clipboard-2.2.1-x86_64.ynk",
+        "binary_sha256": "4faeab7c9e29b955e23fdb3a60017a8d26a253eff550b61e638662d1ca61af5e",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/wl-clipboard/pkg.toml"
+      }
+    ],
+    "wlroots": [
+      {
+        "name": "wlroots",
+        "version": "0.20.3",
+        "arch": "x86_64",
+        "description": "Modular Wayland compositor library",
+        "deps": [
+          "glibc",
+          "eudev",
+          "libdrm",
+          "libinput",
+          "libxkbcommon",
+          "mesa",
+          "pixman",
+          "seatd",
+          "wayland",
+          "wayland-protocols"
+        ],
+        "makedeps": [],
+        "installed_size": 1996584,
+        "binary_url": "https://repo.slickos.org/wlroots-0.20.3-x86_64.ynk",
+        "binary_sha256": "82de557285ff43d56cdc47d54385cd7ee9d41f02093b46ed88fbe78d31e40f3e",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/wlroots/pkg.toml"
+      }
+    ],
+    "xdg-dbus-proxy": [
+      {
+        "name": "xdg-dbus-proxy",
+        "version": "0.1.6",
+        "arch": "x86_64",
+        "description": "Filtering proxy for D-Bus connections",
+        "deps": [
+          "glibc",
+          "glib",
+          "dbus"
+        ],
+        "makedeps": [],
+        "installed_size": 72104,
+        "binary_url": "https://repo.slickos.org/xdg-dbus-proxy-0.1.6-x86_64.ynk",
+        "binary_sha256": "09654cf75fd2ed1bdf15cc77034c52b3ca356845263ebd3754ae5e2a3f1b0e9a",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/xdg-dbus-proxy/pkg.toml"
+      }
+    ],
+    "xdg-desktop-portal": [
+      {
+        "name": "xdg-desktop-portal",
+        "version": "1.20.3",
+        "arch": "x86_64",
+        "description": "Desktop integration portals for sandboxed applications (Flatpak)",
+        "deps": [
+          "glibc",
+          "glib",
+          "json-glib",
+          "libgudev",
+          "pipewire",
+          "systemd-libs",
+          "gcc-libs",
+          "dbus",
+          "fuse3"
+        ],
+        "makedeps": [],
+        "installed_size": 1659286,
+        "binary_url": "https://repo.slickos.org/xdg-desktop-portal-1.20.3-x86_64.ynk",
+        "binary_sha256": "93b987afca3aaa5f4b00001ef4d86edfdbc800539a3d30f9660e76bc98f4c747",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/xdg-desktop-portal/pkg.toml"
+      }
+    ],
+    "xdg-desktop-portal-wlr": [
+      {
+        "name": "xdg-desktop-portal-wlr",
+        "version": "0.7.1",
+        "arch": "x86_64",
+        "description": "xdg-desktop-portal backend for wlroots / Wayfire",
+        "deps": [
+          "glibc",
+          "systemd-libs",
+          "wayland",
+          "mesa",
+          "libdrm",
+          "inih"
+        ],
+        "makedeps": [],
+        "installed_size": 152414,
+        "binary_url": "https://repo.slickos.org/xdg-desktop-portal-wlr-0.7.1-x86_64.ynk",
+        "binary_sha256": "743547ae02cdfc794feb4470324daacbd4dd1df4046a553083759ec05d128897",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/xdg-desktop-portal-wlr/pkg.toml"
+      }
+    ],
+    "xkeyboard-config": [
+      {
+        "name": "xkeyboard-config",
+        "version": "2.48",
+        "arch": "x86_64",
+        "description": "X keyboard configuration database (rules/evdev for libxkbcommon)",
+        "deps": [],
+        "makedeps": [],
+        "installed_size": 10719119,
+        "binary_url": "https://repo.slickos.org/xkeyboard-config-2.48-x86_64.ynk",
+        "binary_sha256": "26f0d8f97310ff99f9ccf63261b0884699044d7752565c7e4c97e156f011f047",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/xkeyboard-config/pkg.toml"
+      }
+    ],
+    "xz": [
+      {
+        "name": "xz",
+        "version": "5.6.4",
+        "arch": "x86_64",
+        "description": "XZ Utils compression library and tools (liblzma)",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 1842557,
+        "binary_url": "https://repo.slickos.org/xz-5.6.4-x86_64.ynk",
+        "binary_sha256": "b0488b0f5da2168cb14614e74555036aeb747410014c8232e49183ff8f44ebe0",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/xz/pkg.toml"
+      }
+    ],
+    "yyjson": [
+      {
+        "name": "yyjson",
+        "version": "0.13.0",
+        "arch": "x86_64",
+        "description": "High performance JSON library written in ANSI C",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 623378,
+        "binary_url": "https://repo.slickos.org/yyjson-0.13.0-x86_64.ynk",
+        "binary_sha256": "9ff96814905885bc0a8a8acd0a93912d975bee0169f444d94ba848b51f9d4146",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/yyjson/pkg.toml"
+      }
+    ],
+    "zlib": [
+      {
+        "name": "zlib",
+        "version": "1.3.1",
+        "arch": "x86_64",
+        "description": "Compression library",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 410385,
+        "binary_url": "https://repo.slickos.org/zlib-1.3.1-x86_64.ynk",
+        "binary_sha256": "d44a4f41f99cd5c20e69d820fa2d9eb41699eb421062d409538e07f33e19d96b",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/zlib/pkg.toml"
+      }
+    ],
+    "zstd": [
+      {
+        "name": "zstd",
+        "version": "1.6.0",
+        "arch": "x86_64",
+        "description": "Zstandard real-time compression algorithm",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 3449705,
+        "binary_url": "https://repo.slickos.org/zstd-1.6.0-x86_64.ynk",
+        "binary_sha256": "b4061cf0c46b031709630ad0c519e149721554d9d6fb8a09b389187d53abbadf",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/zstd/pkg.toml"
+      }
+    ]
+  }
+}

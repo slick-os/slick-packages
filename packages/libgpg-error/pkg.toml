@@ -1,0 +1,15 @@
+name = "libgpg-error"
+version = "1.51.1"
+arch = "x86_64"
+description = "Support library for libgcrypt"
+deps = ["glibc"]
+makedeps = []
+source_url = "none"
+sha256 = "skip"
+
+build = """
+mkdir -p "$PKG_DIR/usr/lib" "$PKG_DIR/usr/include"
+cp -a /usr/lib/libgpg-error.so* "$PKG_DIR/usr/lib/"
+cp -a /usr/include/gpg-error*.h "$PKG_DIR/usr/include/" 2>/dev/null || true
+test -e "$PKG_DIR/usr/lib/libgpg-error.so.0"
+"""

@@ -1,0 +1,14 @@
+name = "utf8proc"
+version = "2.12.0"
+arch = "x86_64"
+description = "Clean C library for processing UTF-8 Unicode data"
+deps = ["glibc"]
+makedeps = []
+source_url = "https://github.com/JuliaStrings/utf8proc/archive/refs/tags/v2.12.0.tar.gz"
+sha256 = "f564011d38b2888d583d510b08e69ffa15aa117155db1b9b49ef1dfe1fa25111"
+
+build = """
+cd utf8proc-2.12.0
+make -j$(nproc) prefix=/usr
+make prefix=/usr DESTDIR="$PKG_DIR" install
+"""

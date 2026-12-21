@@ -1,0 +1,14 @@
+name = "lz4"
+version = "1.10.0"
+arch = "x86_64"
+description = "Extremely fast compression algorithm (liblz4)"
+deps = ["glibc"]
+makedeps = []
+source_url = "none"
+sha256 = "skip"
+
+build = """
+mkdir -p "$PKG_DIR/usr/lib"
+cp -a /usr/lib/liblz4.so* "$PKG_DIR/usr/lib/"
+test -e "$PKG_DIR/usr/lib/liblz4.so.1"
+"""

@@ -1,0 +1,20 @@
+name = "openssl"
+version = "4.1.1"
+arch = "x86_64"
+description = "The Open Source toolkit for Secure Sockets Layer and Transport Layer Security"
+deps = ["glibc", "zlib"]
+makedeps = []
+source_url = "none"
+sha256 = "skip"
+
+build = """
+mkdir -p "$PKG_DIR/usr/lib" "$PKG_DIR/usr/bin" "$PKG_DIR/usr/include"
+cp -a /usr/lib/libcrypto.so* "$PKG_DIR/usr/lib/"
+cp -a /usr/lib/libssl.so* "$PKG_DIR/usr/lib/"
+[ -d /usr/lib/ossl-modules ] && cp -a /usr/lib/ossl-modules "$PKG_DIR/usr/lib/" || true
+[ -d /usr/lib/engines-4 ] && cp -a /usr/lib/engines-4 "$PKG_DIR/usr/lib/" || true
+cp -a /usr/bin/openssl "$PKG_DIR/usr/bin/"
+cp -a /usr/include/openssl "$PKG_DIR/usr/include/"
+test -e "$PKG_DIR/usr/lib/libcrypto.so.4"
+test -e "$PKG_DIR/usr/lib/libssl.so.4"
+"""

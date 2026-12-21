@@ -1,0 +1,13 @@
+name = "tzdata"
+version = "2025b"
+arch = "x86_64"
+description = "Time zone and daylight-saving time data"
+deps = []
+makedeps = []
+source_url = "none"
+sha256 = "skip"
+
+build = """
+mkdir -p "$PKG_DIR/usr/share"
+cp -a /usr/share/zoneinfo "$PKG_DIR/usr/share/"
+"""

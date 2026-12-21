@@ -1,0 +1,29 @@
+name = "ncurses"
+version = "6.5"
+arch = "x86_64"
+description = "System V Release 4.0 curses emulation library"
+deps = ["glibc"]
+makedeps = []
+source_url = "https://ftp.gnu.org/gnu/ncurses/ncurses-6.5.tar.gz"
+sha256 = "136d91bc269a9a5785e5f9e980bc76ab57428f604ce3e5a5a90cebc767971cc6"
+
+build = """
+cd ncurses-6.5
+./configure \
+  --prefix=/usr \
+  --with-shared \
+  --without-debug \
+  --without-normal \
+  --without-cxx-binding \
+  --without-ada \
+  --without-tests \
+  --enable-widec \
+  --enable-pc-files \
+  --with-pkg-config-libdir=/usr/lib/pkgconfig
+make -j$(nproc)
+make DESTDIR="$PKG_DIR" install
+ln -sf libncursesw.so.6 "$PKG_DIR/usr/lib/libncurses.so.6"
+ln -sf libncursesw.so.6 "$PKG_DIR/usr/lib/libncurses.so"
+ln -sf libncursesw.so.6 "$PKG_DIR/usr/lib/libtinfo.so.6"
+ln -sf libncursesw.so.6 "$PKG_DIR/usr/lib/libtinfo.so"
+"""

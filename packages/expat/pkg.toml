@@ -1,0 +1,15 @@
+name = "expat"
+version = "2.11.0"
+arch = "x86_64"
+description = "Stream-oriented XML parser library"
+deps = ["glibc"]
+makedeps = []
+source_url = "https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-2.11.0.tar.xz"
+sha256 = "61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa"
+
+build = """
+cd expat-2.11.0
+./configure --prefix=/usr --disable-static --without-docbook --without-tests
+make -j$(nproc)
+make DESTDIR="$PKG_DIR" install
+"""

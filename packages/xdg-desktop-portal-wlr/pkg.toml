@@ -1,0 +1,19 @@
+name = "xdg-desktop-portal-wlr"
+version = "0.7.1"
+arch = "x86_64"
+description = "xdg-desktop-portal backend for wlroots / Wayfire"
+deps = ["glibc", "systemd-libs", "wayland", "mesa", "libdrm", "inih"]
+makedeps = []
+source_url = "https://github.com/emersion/xdg-desktop-portal-wlr/releases/download/v0.7.1/xdg-desktop-portal-wlr-0.7.1.tar.gz"
+sha256 = "eec6e4be808e1a445e677dba1e20e5acb2f091825f5ff4c6ac49d5843b2185f9"
+
+build = """
+cd xdg-desktop-portal-wlr-0.7.1
+meson setup build \
+  --prefix=/usr \
+  --buildtype=release \
+  -Dsd-bus-provider=libsystemd \
+  -Dman-pages=disabled
+ninja -C build
+DESTDIR="$PKG_DIR" ninja -C build install
+"""

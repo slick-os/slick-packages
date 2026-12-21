@@ -1,0 +1,15 @@
+name = "ell"
+version = "0.69"
+arch = "x86_64"
+description = "Embedded Linux Library (required by iwd)"
+deps = ["glibc"]
+makedeps = []
+source_url = "https://cdn.kernel.org/pub/linux/libs/ell/ell-0.69.tar.xz"
+sha256 = "6cfc0888edc94de9f0623798609587b2cc11b92b892945f317e8d199afe7b12e"
+
+build = """
+cd ell-0.69
+./configure --prefix=/usr --disable-static
+make -j$(nproc)
+make DESTDIR="$PKG_DIR" install
+"""

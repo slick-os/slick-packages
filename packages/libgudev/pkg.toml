@@ -1,0 +1,15 @@
+name = "libgudev"
+version = "238"
+arch = "x86_64"
+description = "GObject bindings for libudev"
+deps = ["glibc", "glib", "eudev"]
+makedeps = []
+source_url = "none"
+sha256 = "skip"
+
+build = """
+mkdir -p "$PKG_DIR/usr/lib" "$PKG_DIR/usr/include"
+cp -a /usr/lib/libgudev-1.0.so* "$PKG_DIR/usr/lib/"
+[ -d /usr/include/gudev-1.0 ] && cp -a /usr/include/gudev-1.0 "$PKG_DIR/usr/include/" || true
+test -e "$PKG_DIR/usr/lib/libgudev-1.0.so.0"
+"""

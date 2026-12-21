@@ -1,0 +1,14 @@
+name = "libunwind"
+version = "1.8.3"
+arch = "x86_64"
+description = "Portable and efficient C programming interface (API) to determine the call-chain of a program"
+deps = ["glibc", "xz"]
+makedeps = []
+source_url = "none"
+sha256 = "skip"
+
+build = """
+mkdir -p "$PKG_DIR/usr/lib"
+cp -a /usr/lib/libunwind*.so* "$PKG_DIR/usr/lib/"
+test -e "$PKG_DIR/usr/lib/libunwind.so.8"
+"""

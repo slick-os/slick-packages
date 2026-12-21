@@ -1,0 +1,17 @@
+name = "file"
+version = "5.46"
+arch = "x86_64"
+description = "File type identification utility (libmagic)"
+deps = ["glibc", "zlib", "zstd"]
+makedeps = []
+source_url = "https://astron.com/pub/file/file-5.46.tar.gz"
+sha256 = "c9cc77c7c560c543135edc555af609d5619dbef011997e988ce40a3d75d86088"
+
+build = """
+cd file-5.46
+./configure \
+  --prefix=/usr \
+  --disable-static
+make -j$(nproc)
+make DESTDIR="$PKG_DIR" install
+"""

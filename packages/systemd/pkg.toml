@@ -1,0 +1,189 @@
+name = "systemd"
+version = "259.4.2"
+arch = "x86_64"
+description = "systemd init, udev, logind, PAM, and util-linux runtime for SlickOS"
+deps = ["glibc", "gcc-libs", "libcap", "libxcrypt", "libseccomp", "util-linux-libs", "xz", "lz4", "openssl", "zlib", "systemd-libs"]
+makedeps = []
+source_url = "none"
+sha256 = "skip"
+
+build = """
+mkdir -p \
+  "$PKG_DIR/bin" \
+  "$PKG_DIR/sbin" \
+  "$PKG_DIR/usr/bin" \
+  "$PKG_DIR/usr/sbin" \
+  "$PKG_DIR/usr/lib/systemd" \
+  "$PKG_DIR/usr/lib/udev" \
+  "$PKG_DIR/usr/lib/security" \
+  "$PKG_DIR/usr/lib/tmpfiles.d" \
+  "$PKG_DIR/usr/lib/sysusers.d" \
+  "$PKG_DIR/usr/share/dbus-1/system.d" \
+  "$PKG_DIR/usr/share/dbus-1/system-services" \
+  "$PKG_DIR/etc/systemd/system" \
+  "$PKG_DIR/etc/systemd/user" \
+  "$PKG_DIR/etc/pam.d" \
+  "$PKG_DIR/etc/security" \
+  "$PKG_DIR/etc/udev/rules.d" \
+  "$PKG_DIR/etc/tmpfiles.d"
+
+cp -a /usr/lib/systemd/. "$PKG_DIR/usr/lib/systemd/"
+cp -a /usr/lib/udev/. "$PKG_DIR/usr/lib/udev/"
+cp -a /usr/lib/tmpfiles.d/. "$PKG_DIR/usr/lib/tmpfiles.d/"
+cp -a /usr/lib/sysusers.d/. "$PKG_DIR/usr/lib/sysusers.d/"
+cp -a /usr/share/dbus-1/system.d/org.freedesktop.*.conf "$PKG_DIR/usr/share/dbus-1/system.d/" 2>/dev/null || true
+cp -a /usr/share/dbus-1/system-services/org.freedesktop.*.service "$PKG_DIR/usr/share/dbus-1/system-services/" 2>/dev/null || true
+ln -sf /dev/null "$PKG_DIR/etc/tmpfiles.d/systemd-resolve.conf"
+: > "$PKG_DIR/etc/environment"
+
+for pattern in \
+  "libudev*.so*" \
+  "libpam*.so*" \
+  "libkmod*.so*" \
+  "libzstd*.so*" \
+  "libtirpc*.so*" \
+  "libnsl.so.3*" \
+  "libaudit*.so*" \
+  "libcap-ng*.so*" \
+  "libkrb5*.so*" \
+  "libk5crypto*.so*" \
+  "libgssapi_krb5*.so*" \
+  "libcom_err*.so*" \
+  "libkeyutils*.so*" \
+  "libnss_systemd*.so*" \
+  "libnss_myhostname*.so*"; do
+  for f in /usr/lib/$pattern; do
+    [ -e "$f" ] || [ -L "$f" ] && cp -a "$f" "$PKG_DIR/usr/lib/"
+  done
+done
+
+cp -a /usr/lib/security/. "$PKG_DIR/usr/lib/security/"
+cp -a /etc/security/. "$PKG_DIR/etc/security/" 2>/dev/null || true
+[ -f /etc/login.defs ] && cp -a /etc/login.defs "$PKG_DIR/etc/login.defs"
+
+cat > "$PKG_DIR/etc/pam.d/system-auth" <<'PAMEOF'
+auth      required  pam_unix.so     try_first_pass nullok
+account   required  pam_unix.so
+password  required  pam_unix.so     try_first_pass nullok sha512 shadow
+session   required  pam_unix.so
+PAMEOF
+
+cat > "$PKG_DIR/etc/pam.d/system-login" <<'PAMEOF'
+auth       required   pam_shells.so
+auth       requisite  pam_nologin.so
+auth       include    system-auth
+account    required   pam_nologin.so
+account    include    system-auth
+password   include    system-auth
+session    optional   pam_loginuid.so
+session    include    system-auth
+session    optional   pam_motd.so
+-session   optional   pam_systemd.so
+session    required   pam_env.so
+PAMEOF
+
+cat > "$PKG_DIR/etc/pam.d/system-local-login" <<'PAMEOF'
+auth      include   system-login
+account   include   system-login
+password  include   system-login
+session   include   system-login
+PAMEOF
+
+cat > "$PKG_DIR/etc/pam.d/login" <<'PAMEOF'
+auth       requisite  pam_nologin.so
+auth       include    system-local-login
+account    include    system-local-login
+password   include    system-local-login
+session    include    system-local-login
+PAMEOF
+
+cat > "$PKG_DIR/etc/pam.d/systemd-user" <<'PAMEOF'
+account  required  pam_unix.so
+session  required  pam_env.so
+session  required  pam_limits.so
+-session optional  pam_systemd.so
+session  required  pam_unix.so
+PAMEOF
+
+cat > "$PKG_DIR/etc/pam.d/other" <<'PAMEOF'
+auth      required  pam_deny.so
+account   required  pam_deny.so
+password  required  pam_deny.so
+session   required  pam_deny.so
+PAMEOF
+
+cat > "$PKG_DIR/etc/nsswitch.conf" <<'NSSEOF'
+passwd: files systemd
+group: files systemd
+shadow: files
+hosts: files dns myhostname
+networks: files
+protocols: files
+services: files
+ethers: files
+rpc: files
+NSSEOF
+
+if [ -f "$PKG_DIR/usr/lib/systemd/system-environment-generators/10-arch" ]; then
+  cat > "$PKG_DIR/usr/lib/systemd/system-environment-generators/10-arch" <<'ENVEOF'
+#!/bin/sh
+echo 'PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'
+ENVEOF
+  chmod 755 "$PKG_DIR/usr/lib/systemd/system-environment-generators/10-arch"
+fi
+
+for bin in \
+  systemctl \
+  loginctl \
+  journalctl \
+  udevadm \
+  timedatectl \
+  hostnamectl \
+  systemd-machine-id-setup \
+  systemd-tmpfiles \
+  systemd-sysusers \
+  systemd-run \
+  systemd-inhibit \
+  systemd-notify \
+  systemd-tty-ask-password-agent \
+  busctl \
+  bootctl \
+  dbus-broker \
+  dbus-broker-launch \
+  agetty \
+  login \
+  unix_chkpwd \
+  sulogin \
+  mount \
+  umount \
+  swapon \
+  swapoff \
+  findmnt \
+  fsck \
+  kmod \
+  modprobe \
+  lsmod \
+  insmod \
+  rmmod \
+  depmod; do
+  if [ -e "/usr/bin/$bin" ] || [ -L "/usr/bin/$bin" ]; then
+    cp -a "/usr/bin/$bin" "$PKG_DIR/usr/bin/$bin"
+  fi
+done
+
+for bin in mount umount login; do
+  ln -sf "/usr/bin/$bin" "$PKG_DIR/bin/$bin"
+done
+for bin in swapon swapoff fsck modprobe lsmod insmod rmmod depmod sulogin; do
+  ln -sf "/usr/bin/$bin" "$PKG_DIR/sbin/$bin"
+done
+ln -sf /usr/bin/agetty "$PKG_DIR/sbin/agetty"
+ln -sf /usr/bin/agetty "$PKG_DIR/sbin/getty"
+
+ln -sf /usr/lib/systemd/systemd "$PKG_DIR/sbin/init"
+for cmd in poweroff reboot halt shutdown; do
+  ln -sf /usr/bin/systemctl "$PKG_DIR/sbin/$cmd"
+  ln -sf /usr/bin/systemctl "$PKG_DIR/usr/sbin/$cmd"
+  ln -sf /usr/bin/systemctl "$PKG_DIR/usr/bin/$cmd"
+done
+"""

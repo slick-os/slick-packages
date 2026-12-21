@@ -1,0 +1,16 @@
+name = "linux-firmware-gpu"
+version = "20250211"
+arch = "x86_64"
+description = "Linux kernel firmware for Intel (i915/xe) and AMD (amdgpu/radeon) GPUs"
+deps = []
+makedeps = []
+source_url = "https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-20250211.tar.gz"
+sha256 = "6e4f08d761d59e07cd24e70370dbe668a3f07bb6e2699e4b0904cc2faf817e93"
+
+build = """
+cd linux-firmware-20250211
+mkdir -p "$PKG_DIR/lib/firmware"
+for pat in i915 xe amdgpu radeon; do
+  [ -e "$pat" ] && cp -a "$pat" "$PKG_DIR/lib/firmware/" || true
+done
+"""

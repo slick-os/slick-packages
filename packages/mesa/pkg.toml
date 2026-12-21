@@ -1,0 +1,27 @@
+name = "mesa"
+version = "26.3.2"
+arch = "x86_64"
+description = "OpenGL, GLES, EGL, and GBM graphics library"
+deps = ["glibc", "gcc-libs", "expat", "libdrm", "libpciaccess", "wayland", "zlib", "zstd"]
+makedeps = []
+source_url = "https://archive.mesa3d.org/mesa-26.3.2.tar.xz"
+sha256 = "a517285df253e605b5f5cb3ed600c2b2d44540e32ce46aa118d244bec89b103d"
+
+build = """
+cd mesa-26.3.2
+meson setup build \
+  --prefix=/usr \
+  --buildtype=release \
+  -Dplatforms=wayland \
+  -Dgallium-drivers=virgl,softpipe \
+  -Dvulkan-drivers=[] \
+  -Dllvm=disabled \
+  -Degl=enabled \
+  -Dgbm=enabled \
+  -Dgles1=disabled \
+  -Dgles2=enabled \
+  -Dglx=disabled \
+  -Dopengl=true
+ninja -C build
+DESTDIR="$PKG_DIR" ninja -C build install
+"""

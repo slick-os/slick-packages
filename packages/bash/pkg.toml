@@ -1,0 +1,21 @@
+name = "bash"
+version = "5.2.37"
+arch = "x86_64"
+description = "The GNU Bourne Again shell"
+deps = ["glibc", "ncurses"]
+makedeps = []
+source_url = "https://ftp.gnu.org/gnu/bash/bash-5.2.37.tar.gz"
+sha256 = "9599b22ecd1d5787ad7d3b7bf0c59f312b3396d1e281175dd1f8a4014da621ff"
+
+build = """
+cd bash-5.2.37
+CFLAGS="-O2 -std=gnu17" ./configure \
+  --prefix=/usr \
+  --bindir=/bin \
+  --without-bash-malloc \
+  --disable-nls
+make -j$(nproc) CFLAGS="-O2 -std=gnu17"
+make DESTDIR="$PKG_DIR" install
+mkdir -p "$PKG_DIR/usr/bin"
+ln -sf /bin/bash "$PKG_DIR/usr/bin/bash"
+"""

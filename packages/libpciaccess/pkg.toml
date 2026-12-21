@@ -1,0 +1,18 @@
+name = "libpciaccess"
+version = "0.19.1"
+arch = "x86_64"
+description = "Generic PCI access library"
+deps = ["glibc", "zlib"]
+makedeps = []
+source_url = "https://xorg.freedesktop.org/archive/individual/lib/libpciaccess-0.19.1.tar.xz"
+sha256 = "4fe577ca49bc019a6a7d2250ce17c1b9be50d8e3035959dd51f8c2cf900ebe49"
+
+build = """
+cd libpciaccess-0.19.1
+meson setup build \
+  --prefix=/usr \
+  --buildtype=release \
+  -Dzlib=enabled
+ninja -C build
+DESTDIR="$PKG_DIR" ninja -C build install
+"""

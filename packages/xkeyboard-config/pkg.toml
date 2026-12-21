@@ -1,0 +1,15 @@
+name = "xkeyboard-config"
+version = "2.48"
+arch = "x86_64"
+description = "X keyboard configuration database (rules/evdev for libxkbcommon)"
+deps = []
+makedeps = []
+source_url = "https://xorg.freedesktop.org/archive/individual/data/xkeyboard-config/xkeyboard-config-2.48.tar.xz"
+sha256 = "b77041324f0109f77161ee43743fe04baa485866af8460d31e476ad3f7648fd5"
+
+build = """
+cd xkeyboard-config-2.48
+meson setup build --prefix=/usr --buildtype=release -Dxorg-rules-symlinks=true
+ninja -C build
+DESTDIR="$PKG_DIR" ninja -C build install
+"""

@@ -1,0 +1,22 @@
+name = "libxmlb"
+version = "0.3.22"
+arch = "x86_64"
+description = "Library to help create and query binary XML blobs"
+deps = ["glibc", "glib", "zstd"]
+makedeps = []
+source_url = "https://github.com/hughsie/libxmlb/releases/download/0.3.22/libxmlb-0.3.22.tar.xz"
+sha256 = "f3c46e85588145a1a86731c77824ec343444265a457647189a43b71941b20fa0"
+
+build = """
+cd libxmlb-0.3.22
+meson setup build \
+  --prefix=/usr \
+  --buildtype=release \
+  -Dgtkdoc=false \
+  -Dintrospection=false \
+  -Dtests=false \
+  -Dstemmer=false \
+  -Dlzma=disabled
+ninja -C build
+DESTDIR="$PKG_DIR" ninja -C build install
+"""

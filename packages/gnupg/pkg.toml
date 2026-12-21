@@ -1,0 +1,25 @@
+name = "gnupg"
+version = "2.4.7.1"
+arch = "x86_64"
+description = "GNU Privacy Guard (OpenPGP implementation)"
+deps = ["glibc", "libgpg-error", "libgcrypt", "libassuan", "libksba", "npth", "zlib"]
+makedeps = ["libgpg-error", "libgcrypt", "libassuan", "libksba", "npth", "zlib"]
+source_url = "https://gnupg.org/ftp/gcrypt/gnupg/gnupg-2.4.7.tar.bz2"
+sha256 = "7b24706e4da7e0e3b06ca068231027401f238102c41c909631349dcc3b85eb46"
+
+build = """
+cd gnupg-2.4.7
+./configure --prefix=/usr \
+  --disable-doc \
+  --disable-nls \
+  --disable-ldap \
+  --disable-scdaemon \
+  --disable-tpm2d \
+  --disable-wks-tools \
+  --disable-dirmngr \
+  --disable-keyboxd \
+  --disable-bzip2 \
+  --disable-sqlite
+make -j$(nproc)
+make DESTDIR="$PKG_DIR" install
+"""

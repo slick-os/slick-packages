@@ -1,0 +1,20 @@
+name = "wayland"
+version = "1.26.0"
+arch = "x86_64"
+description = "Wayland display server protocol and libraries"
+deps = ["glibc", "libffi", "expat"]
+makedeps = []
+source_url = "https://gitlab.freedesktop.org/wayland/wayland/-/releases/1.26.0/downloads/wayland-1.26.0.tar.xz"
+sha256 = "64176eaa46e4969903e286f8e5ef8331affc17fdf03ac9b58381d2b23162b7a3"
+
+build = """
+cd wayland-1.26.0
+meson setup build \
+  --prefix=/usr \
+  --buildtype=release \
+  -Ddocumentation=false \
+  -Dtests=false \
+  -Ddtd_validation=false
+ninja -C build
+DESTDIR="$PKG_DIR" ninja -C build install
+"""

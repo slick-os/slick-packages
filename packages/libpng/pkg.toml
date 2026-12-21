@@ -1,0 +1,18 @@
+name = "libpng"
+version = "1.6.44"
+arch = "x86_64"
+description = "PNG reference library"
+deps = ["glibc", "zlib"]
+makedeps = []
+source_url = "https://github.com/pnggroup/libpng/archive/refs/tags/v1.6.44.tar.gz"
+sha256 = "0ef5b633d0c65f780c4fced27ff832998e71478c13b45dfb6e94f23a82f64f7c"
+
+build = """
+cd libpng-1.6.44
+cmake -B build \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_INSTALL_PREFIX=/usr \
+  -DPNG_TESTS=OFF
+cmake --build build -j$(nproc)
+DESTDIR="$PKG_DIR" cmake --install build
+"""

@@ -1,0 +1,20 @@
+name = "libdrm"
+version = "2.4.134"
+arch = "x86_64"
+description = "Userspace interface to kernel DRM services"
+deps = ["glibc"]
+makedeps = []
+source_url = "https://dri.freedesktop.org/libdrm/libdrm-2.4.134.tar.xz"
+sha256 = "ac5e74d157830eb8bee44c6a6bf3ad49774ef0dd2a72bdad74a8f20308b52a95"
+
+build = """
+cd libdrm-2.4.134
+meson setup build \
+  --prefix=/usr \
+  --buildtype=release \
+  -Dvalgrind=disabled \
+  -Dtests=false \
+  -Dman-pages=disabled
+ninja -C build
+DESTDIR="$PKG_DIR" ninja -C build install
+"""

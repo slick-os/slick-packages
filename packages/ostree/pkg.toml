@@ -1,0 +1,28 @@
+name = "ostree"
+version = "2025.1.1"
+arch = "x86_64"
+description = "Git for operating system binaries (used by Flatpak)"
+deps = ["glibc", "glib", "curl", "openssl", "zlib", "zstd", "xz", "libarchive", "gpgme", "fuse3", "eudev"]
+makedeps = []
+source_url = "https://github.com/ostreedev/ostree/releases/download/v2025.1/libostree-2025.1.tar.xz"
+sha256 = "f2c312344fd69ae42869f9817e7eb460b8daec81256a0d48afdc4e0ec2f18351"
+
+build = """
+cd libostree-2025.1
+CFLAGS="-O2 -DDISABLE_OTMPFILE" ./configure \
+  --prefix=/usr \
+  --without-selinux \
+  --without-avahi \
+  --without-libsystemd \
+  --without-soup \
+  --without-lzma \
+  --with-curl \
+  --with-openssl \
+  --with-libarchive \
+  --with-modern-curl \
+  --disable-man \
+  --disable-gtk-doc \
+  --disable-introspection
+make -j$(nproc)
+make DESTDIR="$PKG_DIR" install
+"""

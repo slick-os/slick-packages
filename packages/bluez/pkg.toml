@@ -1,0 +1,24 @@
+name = "bluez"
+version = "5.79"
+arch = "x86_64"
+description = "Official Linux Bluetooth protocol stack (bluetoothd and bluetoothctl)"
+deps = ["glibc", "glib", "dbus", "eudev", "readline"]
+makedeps = ["glib", "dbus", "eudev", "readline"]
+source_url = "https://cdn.kernel.org/pub/linux/bluetooth/bluez-5.79.tar.xz"
+sha256 = "4164a5303a9f71c70f48c03ff60be34231b568d93a9ad5e79928d34e6aa0ea8a"
+
+build = """
+cd bluez-5.79
+CFLAGS="-O2 -std=gnu17" ./configure \
+  --prefix=/usr \
+  --sysconfdir=/etc \
+  --localstatedir=/var \
+  --libexecdir=/usr/libexec \
+  --enable-library \
+  --disable-systemd \
+  --disable-cups \
+  --disable-obex \
+  --disable-manpages
+make -j$(nproc)
+make DESTDIR="$PKG_DIR" install
+"""

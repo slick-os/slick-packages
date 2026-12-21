@@ -1,0 +1,17 @@
+name = "linux-firmware-wireless"
+version = "20250211.1"
+arch = "x86_64"
+description = "Linux kernel firmware for Wi-Fi and Bluetooth adapters"
+deps = []
+makedeps = []
+source_url = "https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-20250211.tar.gz"
+sha256 = "6e4f08d761d59e07cd24e70370dbe668a3f07bb6e2699e4b0904cc2faf817e93"
+
+build = """
+cd linux-firmware-20250211
+mkdir -p "$PKG_DIR/lib/firmware/intel"
+for pat in iwlwifi-* rtw88 rtw89 rtl_bt ath10k ath11k ath12k brcm mediatek LICENCE.*; do
+  [ -e "$pat" ] && cp -a "$pat" "$PKG_DIR/lib/firmware/" || true
+done
+cp -a intel/ibt-* "$PKG_DIR/lib/firmware/intel/" 2>/dev/null || true
+"""

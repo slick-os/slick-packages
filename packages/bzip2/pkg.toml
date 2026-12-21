@@ -1,0 +1,14 @@
+name = "bzip2"
+version = "1.0.8"
+arch = "x86_64"
+description = "High-quality data compression library (libbz2)"
+deps = ["glibc"]
+makedeps = []
+source_url = "none"
+sha256 = "skip"
+
+build = """
+mkdir -p "$PKG_DIR/usr/lib"
+cp -a /usr/lib/libbz2.so* "$PKG_DIR/usr/lib/"
+test -e "$PKG_DIR/usr/lib/libbz2.so.1.0"
+"""

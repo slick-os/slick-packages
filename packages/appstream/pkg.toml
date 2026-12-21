@@ -1,0 +1,25 @@
+name = "appstream"
+version = "1.0.4"
+arch = "x86_64"
+description = "Cross-distro metadata library for software components"
+deps = ["glibc", "glib", "libxml2", "libxmlb", "libyaml", "curl"]
+makedeps = []
+source_url = "https://www.freedesktop.org/software/appstream/releases/AppStream-1.0.4.tar.xz"
+sha256 = "2d218348067f98c4f34a3ffe2d8219ad9f504b1b2481f1872dec66c77bf37509"
+
+build = """
+cd AppStream-1.0.4
+: > docs/meson.build
+meson setup build \
+  --prefix=/usr \
+  --buildtype=release \
+  -Dsystemd=false \
+  -Dstemming=false \
+  -Dgir=false \
+  -Dapidocs=false \
+  -Ddocs=false \
+  -Dinstall-docs=false \
+  -Dzstd-support=true
+ninja -C build
+DESTDIR="$PKG_DIR" ninja -C build install
+"""

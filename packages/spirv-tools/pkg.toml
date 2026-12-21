@@ -1,0 +1,14 @@
+name = "spirv-tools"
+version = "1.4.341"
+arch = "x86_64"
+description = "API and commands for processing SPIR-V modules"
+deps = ["glibc", "gcc-libs"]
+makedeps = []
+source_url = "none"
+sha256 = "skip"
+
+build = """
+mkdir -p "$PKG_DIR/usr/lib"
+cp -a /usr/lib/libSPIRV-Tools*.so* "$PKG_DIR/usr/lib/"
+test -e "$PKG_DIR/usr/lib/libSPIRV-Tools.so"
+"""

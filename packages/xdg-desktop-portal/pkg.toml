@@ -1,0 +1,26 @@
+name = "xdg-desktop-portal"
+version = "1.20.3"
+arch = "x86_64"
+description = "Desktop integration portals for sandboxed applications (Flatpak)"
+deps = ["glibc", "glib", "json-glib", "libgudev", "pipewire", "systemd-libs", "gcc-libs", "dbus", "fuse3"]
+makedeps = []
+source_url = "none"
+sha256 = "skip"
+
+build = """
+mkdir -p "$PKG_DIR/usr/lib" "$PKG_DIR/usr/share/dbus-1/services" "$PKG_DIR/usr/share/dbus-1/interfaces" "$PKG_DIR/usr/share/xdg-desktop-portal/portals"
+for b in \
+  /usr/lib/xdg-desktop-portal \
+  /usr/lib/xdg-document-portal \
+  /usr/lib/xdg-permission-store \
+  /usr/lib/xdg-desktop-portal-rewrite-launchers \
+  /usr/lib/xdg-desktop-portal-validate-icon \
+  /usr/lib/xdg-desktop-portal-validate-sound; do
+  [ -e "$b" ] && cp -a "$b" "$PKG_DIR/usr/lib/"
+done
+cp -a /usr/share/dbus-1/services/org.freedesktop.portal.Desktop.service "$PKG_DIR/usr/share/dbus-1/services/"
+cp -a /usr/share/dbus-1/services/org.freedesktop.portal.Documents.service "$PKG_DIR/usr/share/dbus-1/services/"
+cp -a /usr/share/dbus-1/services/org.freedesktop.impl.portal.PermissionStore.service "$PKG_DIR/usr/share/dbus-1/services/"
+cp -a /usr/share/dbus-1/interfaces/org.freedesktop.portal.*.xml "$PKG_DIR/usr/share/dbus-1/interfaces/" 2>/dev/null || true
+test -x "$PKG_DIR/usr/lib/xdg-desktop-portal"
+"""

@@ -1,0 +1,14 @@
+name = "libcap"
+version = "2.75"
+arch = "x86_64"
+description = "POSIX 1003.1e capabilities library"
+deps = ["glibc"]
+makedeps = []
+source_url = "https://kernel.org/pub/linux/libs/security/linux-privs/libcap2/libcap-2.75.tar.xz"
+sha256 = "de4e7e064c9ba451d5234dd46e897d7c71c96a9ebf9a0c445bc04f4742d83632"
+
+build = """
+cd libcap-2.75
+make -C libcap -j$(nproc) prefix=/usr lib=lib RAISE_SETFCAP=no
+make -C libcap DESTDIR="$PKG_DIR" prefix=/usr lib=lib RAISE_SETFCAP=no install
+"""

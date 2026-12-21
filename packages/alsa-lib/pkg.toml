@@ -1,0 +1,18 @@
+name = "alsa-lib"
+version = "1.2.13"
+arch = "x86_64"
+description = "The Advanced Linux Sound Architecture (ALSA) library"
+deps = ["glibc"]
+makedeps = []
+source_url = "https://www.alsa-project.org/files/pub/lib/alsa-lib-1.2.13.tar.bz2"
+sha256 = "8c4ff37553cbe89618e187e4c779f71a9bb2a8b27b91f87ed40987cc9233d8f6"
+
+build = """
+cd alsa-lib-1.2.13
+./configure \
+  --prefix=/usr \
+  --disable-python \
+  --disable-static
+make -j$(nproc)
+make DESTDIR="$PKG_DIR" install
+"""

@@ -1,0 +1,27 @@
+name = "iwd"
+version = "3.0"
+arch = "x86_64"
+description = "iNet Wireless Daemon (Wi-Fi management and iwctl)"
+deps = ["glibc", "ell", "dbus", "readline"]
+makedeps = ["ell", "dbus", "readline"]
+source_url = "https://cdn.kernel.org/pub/linux/network/wireless/iwd-3.0.tar.xz"
+sha256 = "bd167ab368b6ba302b6c948a4f41f02d233a12e20d5094b1c0393325309f8a60"
+
+build = """
+cd iwd-3.0
+./configure \
+  --prefix=/usr \
+  --sysconfdir=/etc \
+  --localstatedir=/var \
+  --libexecdir=/usr/libexec/iwd \
+  --enable-external-ell \
+  --disable-systemd-service \
+  --disable-manual-pages
+make -j$(nproc)
+make DESTDIR="$PKG_DIR" install
+mkdir -p "$PKG_DIR/etc/iwd"
+cat > "$PKG_DIR/etc/iwd/main.conf" <<'EOF'
+[General]
+EnableNetworkConfiguration=true
+EOF
+"""

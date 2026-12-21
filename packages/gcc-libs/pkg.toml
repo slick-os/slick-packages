@@ -1,0 +1,15 @@
+name = "gcc-libs"
+version = "15.2.0.1"
+arch = "x86_64"
+description = "GNU C++ and GCC runtime shared libraries (libstdc++, libgcc_s, libgomp)"
+deps = ["glibc"]
+makedeps = []
+source_url = "none"
+sha256 = "skip"
+
+build = """
+mkdir -p "$PKG_DIR/usr/lib"
+cp -a /usr/lib/libstdc++.so* "$PKG_DIR/usr/lib/"
+cp -a /usr/lib/libgcc_s.so* "$PKG_DIR/usr/lib/"
+cp -a /usr/lib/libgomp.so* "$PKG_DIR/usr/lib/"
+"""

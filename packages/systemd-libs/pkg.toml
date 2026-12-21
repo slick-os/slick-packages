@@ -1,0 +1,14 @@
+name = "systemd-libs"
+version = "259.4"
+arch = "x86_64"
+description = "systemd client libraries (libsystemd)"
+deps = ["glibc", "gcc-libs"]
+makedeps = []
+source_url = "none"
+sha256 = "skip"
+
+build = """
+mkdir -p "$PKG_DIR/usr/lib"
+cp -a /usr/lib/libsystemd.so* "$PKG_DIR/usr/lib/"
+test -e "$PKG_DIR/usr/lib/libsystemd.so.0"
+"""

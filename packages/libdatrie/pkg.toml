@@ -1,0 +1,14 @@
+name = "libdatrie"
+version = "0.2.14"
+arch = "x86_64"
+description = "Implementation of double-array structure for representing trie"
+deps = ["glibc"]
+makedeps = []
+source_url = "none"
+sha256 = "skip"
+
+build = """
+mkdir -p "$PKG_DIR/usr/lib"
+cp -a /usr/lib/libdatrie.so* "$PKG_DIR/usr/lib/"
+test -e "$PKG_DIR/usr/lib/libdatrie.so.1"
+"""

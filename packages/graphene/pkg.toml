@@ -1,0 +1,21 @@
+name = "graphene"
+version = "1.10.8"
+arch = "x86_64"
+description = "Thin layer of graphic data types"
+deps = ["glibc", "glib"]
+makedeps = []
+source_url = "https://download.gnome.org/sources/graphene/1.10/graphene-1.10.8.tar.xz"
+sha256 = "a37bb0e78a419dcbeaa9c7027bcff52f5ec2367c25ec859da31dfde2928f279a"
+
+build = """
+cd graphene-1.10.8
+meson setup build \
+  --prefix=/usr \
+  --buildtype=release \
+  -Dtests=false \
+  -Dinstalled_tests=false \
+  -Dintrospection=disabled \
+  -Dgtk_doc=false
+ninja -C build
+DESTDIR="$PKG_DIR" ninja -C build install
+"""

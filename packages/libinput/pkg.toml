@@ -1,0 +1,21 @@
+name = "libinput"
+version = "1.33.1"
+arch = "x86_64"
+description = "Input device management and event handling library"
+deps = ["glibc", "eudev", "libevdev", "mtdev"]
+makedeps = []
+source_url = "https://gitlab.freedesktop.org/libinput/libinput/-/archive/1.33.1/libinput-1.33.1.tar.gz"
+sha256 = "53639c9cfb7b7d8f61fa9e8e15b741eae8d224e3b819d7aa9ebfd6efda1fec98"
+
+build = """
+cd libinput-1.33.1
+meson setup build \
+  --prefix=/usr \
+  --buildtype=release \
+  -Ddocumentation=false \
+  -Dtests=false \
+  -Ddebug-gui=false \
+  -Dlibwacom=false
+ninja -C build
+DESTDIR="$PKG_DIR" ninja -C build install
+"""

@@ -1,0 +1,14 @@
+name = "liburing"
+version = "2.14"
+arch = "x86_64"
+description = "Linux-native io_uring I/O access library"
+deps = ["glibc"]
+makedeps = []
+source_url = "none"
+sha256 = "skip"
+
+build = """
+mkdir -p "$PKG_DIR/usr/lib"
+cp -a /usr/lib/liburing*.so* "$PKG_DIR/usr/lib/"
+test -e "$PKG_DIR/usr/lib/liburing.so.2"
+"""

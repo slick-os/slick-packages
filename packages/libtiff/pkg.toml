@@ -1,0 +1,14 @@
+name = "libtiff"
+version = "4.7.1"
+arch = "x86_64"
+description = "Library for manipulation of TIFF images"
+deps = ["glibc", "libjpeg-turbo", "libdeflate", "jbigkit", "libwebp", "xz", "zlib", "zstd"]
+makedeps = []
+source_url = "none"
+sha256 = "skip"
+
+build = """
+mkdir -p "$PKG_DIR/usr/lib"
+cp -a /usr/lib/libtiff*.so* "$PKG_DIR/usr/lib/"
+test -e "$PKG_DIR/usr/lib/libtiff.so.6"
+"""

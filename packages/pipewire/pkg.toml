@@ -1,0 +1,37 @@
+name = "pipewire"
+version = "1.2.7.1"
+arch = "x86_64"
+description = "Low-latency audio/video router and processor"
+deps = ["glibc", "glib", "alsa-lib", "systemd-libs", "dbus", "libffi"]
+makedeps = []
+source_url = "https://github.com/PipeWire/pipewire/archive/refs/tags/1.2.7.tar.gz"
+sha256 = "e75568ed18bcbe75e9779af57cb9cc256fd7ebfaadc12bb347a0717055d1d3a9"
+
+build = """
+cd pipewire-1.2.7
+meson setup build \
+  --prefix=/usr \
+  --buildtype=release \
+  -Dtests=disabled \
+  -Dexamples=disabled \
+  -Dman=disabled \
+  -Ddbus=enabled \
+  -Dpipewire-alsa=enabled \
+  -Dalsa=enabled \
+  -Dudev=enabled \
+  -Dv4l2=disabled \
+  -Dlibcamera=disabled \
+  -Dbluez5=disabled \
+  -Dgstreamer=disabled \
+  -Djack=disabled \
+  -Dpipewire-jack=disabled \
+  -Dlv2=disabled \
+  -Dvulkan=disabled \
+  -Dsystemd=enabled \
+  -Dsystemd-user-service=enabled \
+  -Dselinux=disabled \
+  -Dpw-cat=disabled \
+  -Dsndfile=disabled
+ninja -C build
+DESTDIR="$PKG_DIR" ninja -C build install
+"""

@@ -1,0 +1,19 @@
+name = "libglvnd"
+version = "1.7.0"
+arch = "x86_64"
+description = "The GL Vendor-Neutral Dispatch library (libEGL, libGLESv2, libGL)"
+deps = ["glibc"]
+makedeps = []
+source_url = "none"
+sha256 = "skip"
+
+build = """
+mkdir -p "$PKG_DIR/usr/lib"
+cp -a /usr/lib/libEGL.so* "$PKG_DIR/usr/lib/"
+cp -a /usr/lib/libGLESv2.so* "$PKG_DIR/usr/lib/"
+cp -a /usr/lib/libGLdispatch.so* "$PKG_DIR/usr/lib/"
+cp -a /usr/lib/libGL.so* "$PKG_DIR/usr/lib/"
+cp -a /usr/lib/libOpenGL.so* "$PKG_DIR/usr/lib/"
+test -e "$PKG_DIR/usr/lib/libEGL.so.1"
+test -e "$PKG_DIR/usr/lib/libGLESv2.so.2"
+"""

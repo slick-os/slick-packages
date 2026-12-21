@@ -1,0 +1,20 @@
+name = "bubblewrap"
+version = "0.11.0"
+arch = "x86_64"
+description = "Unprivileged sandboxing tool"
+deps = ["glibc", "libcap"]
+makedeps = []
+source_url = "https://github.com/containers/bubblewrap/releases/download/v0.11.0/bubblewrap-0.11.0.tar.xz"
+sha256 = "988fd6b232dafa04b8b8198723efeaccdb3c6aa9c1c7936219d5791a8b7a8646"
+
+build = """
+cd bubblewrap-0.11.0
+meson setup build \
+  --prefix=/usr \
+  --buildtype=release \
+  -Dselinux=disabled \
+  -Dman=disabled \
+  -Dtests=false
+ninja -C build
+DESTDIR="$PKG_DIR" ninja -C build install
+"""

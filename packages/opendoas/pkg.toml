@@ -1,0 +1,17 @@
+name = "opendoas"
+version = "6.8.2"
+arch = "x86_64"
+description = "Minimalist sudo replacement (includes sudo symlink)"
+deps = ["glibc"]
+makedeps = []
+source_url = "https://github.com/Duncaen/OpenDoas/archive/refs/tags/v6.8.2.tar.gz"
+sha256 = "6da058a0e70b7543bc60624389b0b00b686189ec933828c522bf8b2600495a67"
+
+build = """
+cd OpenDoas-6.8.2
+./configure --prefix=/usr --without-pam --with-timestamp
+make -j$(nproc)
+make DESTDIR="$PKG_DIR" install
+chmod 4755 "$PKG_DIR/usr/bin/doas"
+ln -sf doas "$PKG_DIR/usr/bin/sudo"
+"""

@@ -1,0 +1,24 @@
+name = "grub"
+version = "2.12"
+arch = "x86_64"
+description = "GNU GRUB2 bootloader (UEFI x86_64)"
+deps = ["glibc", "xz", "dosfstools", "efibootmgr"]
+makedeps = ["xz"]
+source_url = "https://ftp.gnu.org/gnu/grub/grub-2.12.tar.xz"
+sha256 = "f3c97391f7c4eaa677a78e090c7e97e6dc47b16f655f04683ebd37bef7fe0faa"
+
+build = """
+cd grub-2.12
+touch grub-core/extra_deps.lst
+./configure \
+  --prefix=/usr \
+  --sbindir=/usr/bin \
+  --sysconfdir=/etc \
+  --with-platform=efi \
+  --target=x86_64 \
+  --disable-device-mapper \
+  --disable-efiemu \
+  --disable-werror
+make -j$(nproc)
+make DESTDIR="$PKG_DIR" install
+"""

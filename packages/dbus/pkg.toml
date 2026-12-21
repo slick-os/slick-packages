@@ -1,0 +1,29 @@
+name = "dbus"
+version = "1.16.2.1"
+arch = "x86_64"
+description = "Freedesktop.org message bus system"
+deps = ["glibc", "expat"]
+makedeps = []
+source_url = "https://dbus.freedesktop.org/releases/dbus/dbus-1.16.2.tar.xz"
+sha256 = "0ba2a1a4b16afe7bceb2c07e9ce99a8c2c3508e5dec290dbb643384bd6beb7e2"
+
+build = """
+cd dbus-1.16.2
+meson setup build \
+  --prefix=/usr \
+  --sysconfdir=/etc \
+  --localstatedir=/var \
+  --buildtype=release \
+  -Dsystemd=disabled \
+  -Dselinux=disabled \
+  -Dlibaudit=disabled \
+  -Dapparmor=disabled \
+  -Ddoxygen_docs=disabled \
+  -Dxml_docs=disabled \
+  -Dmodular_tests=disabled \
+  -Dinstalled_tests=false \
+  -Ddbus_user=dbus \
+  -Druntime_dir=/run
+ninja -C build
+DESTDIR="$PKG_DIR" ninja -C build install
+"""

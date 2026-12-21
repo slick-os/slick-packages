@@ -1,0 +1,13 @@
+name = "libintl"
+version = "0.24.1"
+arch = "x86_64"
+description = "GNU gettext runtime library (libintl)"
+deps = ["glibc"]
+makedeps = []
+source_url = "none"
+sha256 = "skip"
+
+build = """
+mkdir -p "$PKG_DIR/usr/lib"
+cp -a /usr/lib/libintl.so* "$PKG_DIR/usr/lib/" 2>/dev/null || true
+"""

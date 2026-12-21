@@ -1,0 +1,16 @@
+name = "git"
+version = "2.49.0.1"
+arch = "x86_64"
+description = "Fast distributed version control system"
+deps = ["glibc", "curl", "openssl", "zlib", "expat", "pcre2"]
+makedeps = []
+source_url = "https://github.com/git/git/archive/refs/tags/v2.49.0.tar.gz"
+sha256 = "1bfeeafc78036e78c7b422219473987a6fa79bfdc1da673fcf20e4901399e09f"
+
+build = """
+cd git-2.49.0
+sed -i 's/subj_alt_name->d.ia5->data/ASN1_STRING_get0_data(subj_alt_name->d.ia5)/g; s/subj_alt_name->d.ia5->length/ASN1_STRING_length(subj_alt_name->d.ia5)/g' imap-send.c
+make -j$(nproc) prefix=/usr CFLAGS="-O2" NO_TCLTK=1 NO_GETTEXT=1 NO_REGEX=NeedsStartEnd USE_LIBPCRE2=1 INSTALL_SYMLINKS=1
+make prefix=/usr CFLAGS="-O2" NO_TCLTK=1 NO_GETTEXT=1 NO_REGEX=NeedsStartEnd USE_LIBPCRE2=1 INSTALL_SYMLINKS=1 DESTDIR="$PKG_DIR" install
+strip --strip-unneeded "$PKG_DIR"/usr/bin/* "$PKG_DIR"/usr/libexec/git-core/* 2>/dev/null || true
+"""

@@ -1,0 +1,19 @@
+name = "xdg-dbus-proxy"
+version = "0.1.6"
+arch = "x86_64"
+description = "Filtering proxy for D-Bus connections"
+deps = ["glibc", "glib", "dbus"]
+makedeps = []
+source_url = "https://github.com/flatpak/xdg-dbus-proxy/releases/download/0.1.6/xdg-dbus-proxy-0.1.6.tar.xz"
+sha256 = "131bf59fce7c7ee7ecbc5d9106d6750f4f597bfe609966573240f7e4952973a1"
+
+build = """
+cd xdg-dbus-proxy-0.1.6
+meson setup build \
+  --prefix=/usr \
+  --buildtype=release \
+  -Dman=disabled \
+  -Dtests=false
+ninja -C build
+DESTDIR="$PKG_DIR" ninja -C build install
+"""

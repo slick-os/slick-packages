@@ -1,0 +1,32 @@
+name = "lua"
+version = "5.4.7"
+arch = "x86_64"
+description = "Lightweight, embeddable scripting language"
+deps = ["glibc"]
+makedeps = []
+source_url = "https://www.lua.org/ftp/lua-5.4.7.tar.gz"
+sha256 = "9fbf5e28ef86c69858f6d3d34eccc32e911c1a28b4120ff3e84aaa70cfbf1e30"
+
+build = """
+cd lua-5.4.7
+make -C src generic MYCFLAGS="-fPIC -O2 -DLUA_USE_POSIX -DLUA_USE_DLOPEN"
+mkdir -p "$PKG_DIR/usr/bin" "$PKG_DIR/usr/lib/pkgconfig" "$PKG_DIR/usr/include/lua5.4"
+cp src/lua src/luac "$PKG_DIR/usr/bin/"
+rm -f src/lua.o src/luac.o
+gcc -shared -Wl,-soname,liblua.so.5.4 -o "$PKG_DIR/usr/lib/liblua.so.5.4" src/*.o -lm
+ln -sf liblua.so.5.4 "$PKG_DIR/usr/lib/liblua.so"
+ln -sf liblua.so.5.4 "$PKG_DIR/usr/lib/liblua-5.4.so.0"
+cp src/lua.h src/luaconf.h src/lualib.h src/lauxlib.h src/lua.hpp "$PKG_DIR/usr/include/lua5.4/"
+cat > "$PKG_DIR/usr/lib/pkgconfig/lua5.4.pc" <<'EOF'
+prefix=/usr
+libdir=${prefix}/lib
+includedir=${prefix}/include/lua5.4
+
+Name: Lua
+Description: An Extensible Extension Language
+Version: 5.4.7
+Libs: -L${libdir} -llua -lm
+Cflags: -I${includedir}
+EOF
+cp "$PKG_DIR/usr/lib/pkgconfig/lua5.4.pc" "$PKG_DIR/usr/lib/pkgconfig/lua.pc"
+"""

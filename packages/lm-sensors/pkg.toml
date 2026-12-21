@@ -1,0 +1,14 @@
+name = "lm-sensors"
+version = "3.6.2"
+arch = "x86_64"
+description = "Collection of user space tools for general SMBus access and hardware monitoring"
+deps = ["glibc"]
+makedeps = []
+source_url = "none"
+sha256 = "skip"
+
+build = """
+mkdir -p "$PKG_DIR/usr/lib"
+cp -a /usr/lib/libsensors.so* "$PKG_DIR/usr/lib/"
+test -e "$PKG_DIR/usr/lib/libsensors.so.5"
+"""

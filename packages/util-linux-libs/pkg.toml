@@ -1,0 +1,16 @@
+name = "util-linux-libs"
+version = "2.41.3.1"
+arch = "x86_64"
+description = "Shared runtime libraries from util-linux (libmount, libblkid, libuuid, libeconf)"
+deps = ["glibc"]
+makedeps = []
+source_url = "none"
+sha256 = "skip"
+
+build = """
+mkdir -p "$PKG_DIR/usr/lib"
+cp -a /usr/lib/libmount.so* "$PKG_DIR/usr/lib/" 2>/dev/null || cp -a /lib/libmount.so* "$PKG_DIR/usr/lib/"
+cp -a /usr/lib/libblkid.so* "$PKG_DIR/usr/lib/" 2>/dev/null || cp -a /lib/libblkid.so* "$PKG_DIR/usr/lib/"
+cp -a /usr/lib/libuuid.so* "$PKG_DIR/usr/lib/" 2>/dev/null || cp -a /lib/libuuid.so* "$PKG_DIR/usr/lib/"
+cp -a /usr/lib/libeconf.so* "$PKG_DIR/usr/lib/" 2>/dev/null || cp -a /lib/libeconf.so* "$PKG_DIR/usr/lib/" 2>/dev/null || true
+"""

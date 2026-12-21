@@ -1,0 +1,21 @@
+name = "json-glib"
+version = "1.10.6"
+arch = "x86_64"
+description = "JSON serialization and parsing library for GLib"
+deps = ["glibc", "glib"]
+makedeps = []
+source_url = "https://download.gnome.org/sources/json-glib/1.10/json-glib-1.10.6.tar.xz"
+sha256 = "77f4bcbf9339528f166b8073458693f0a20b77b7059dbc2db61746a1928b0293"
+
+build = """
+cd json-glib-1.10.6
+meson setup build \
+  --prefix=/usr \
+  --buildtype=release \
+  -Dintrospection=disabled \
+  -Ddocumentation=disabled \
+  -Dman=false \
+  -Dtests=false
+ninja -C build
+DESTDIR="$PKG_DIR" ninja -C build install
+"""

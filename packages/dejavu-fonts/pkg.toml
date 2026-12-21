@@ -1,0 +1,13 @@
+name = "dejavu-fonts"
+version = "2.37"
+arch = "x86_64"
+description = "DejaVu TrueType font family"
+deps = []
+makedeps = []
+source_url = "https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.tar.bz2"
+sha256 = "fa9ca4d13871dd122f61258a80d01751d603b4d3ee14095d65453b4e846e17d7"
+
+build = """
+mkdir -p "$PKG_DIR/usr/share/fonts/dejavu"
+cp dejavu-fonts-ttf-2.37/ttf/*.ttf "$PKG_DIR/usr/share/fonts/dejavu/"
+"""

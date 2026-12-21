@@ -1,0 +1,21 @@
+name = "wayfire"
+version = "0.11.0"
+arch = "x86_64"
+description = "Modular and extensible Wayland compositor"
+deps = ["glibc", "gcc-libs", "wlroots", "wf-config", "cairo", "pango", "libxml2", "yyjson", "libdisplay-info", "libliftoff", "libdrm", "libinput", "libxkbcommon", "mesa", "pixman", "seatd", "wayland", "wayland-protocols"]
+makedeps = []
+source_url = "https://github.com/WayfireWM/wayfire/releases/download/v0.11.0/wayfire-0.11.0.tar.xz"
+sha256 = "29dc95468c4f954341c9ecbad889b661eb849bdb96fb47e19c9d6edc8d49640b"
+
+build = """
+cd wayfire-0.11.0
+meson setup build \
+  --prefix=/usr \
+  --buildtype=release \
+  -Duse_system_wlroots=enabled \
+  -Duse_system_wfconfig=enabled \
+  -Dxwayland=disabled \
+  -Dtests=disabled
+ninja -C build
+DESTDIR="$PKG_DIR" ninja -C build install
+"""

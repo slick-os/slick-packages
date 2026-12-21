@@ -1,0 +1,17 @@
+name = "htop"
+version = "3.4.1"
+arch = "x86_64"
+description = "Interactive process viewer"
+deps = ["glibc", "ncurses"]
+makedeps = []
+source_url = "https://github.com/htop-dev/htop/releases/download/3.4.1/htop-3.4.1.tar.xz"
+sha256 = "904f7d4580fc11cffc7e0f06895a4789e0c1c054435752c151e812fead9f6220"
+
+build = """
+cd htop-3.4.1
+./configure \
+  --prefix=/usr \
+  --enable-unicode
+make -j$(nproc)
+make DESTDIR="$PKG_DIR" install
+"""

@@ -1,0 +1,24 @@
+name = "wireplumber"
+version = "0.5.8.2"
+arch = "x86_64"
+description = "Session and policy manager implementation for PipeWire"
+deps = ["glibc", "glib", "pipewire", "lua", "systemd-libs"]
+makedeps = []
+source_url = "https://github.com/PipeWire/wireplumber/archive/refs/tags/0.5.8.tar.gz"
+sha256 = "234667497c6b1dd2457e7f4566567fad6cde31e4cb8990c7d0f149cb45a3894a"
+
+build = """
+cd wireplumber-0.5.8
+meson setup build \
+  --prefix=/usr \
+  --buildtype=release \
+  -Dsystem-lua=true \
+  -Dtests=false \
+  -Ddoc=disabled \
+  -Dintrospection=disabled \
+  -Dsystemd=enabled \
+  -Dsystemd-user-service=true \
+  -Delogind=disabled
+ninja -C build
+DESTDIR="$PKG_DIR" ninja -C build install
+"""

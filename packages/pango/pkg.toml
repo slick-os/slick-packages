@@ -1,0 +1,21 @@
+name = "pango"
+version = "1.59.0"
+arch = "x86_64"
+description = "Library for layout and rendering of internationalized text"
+deps = ["glibc", "cairo", "fontconfig", "freetype", "fribidi", "glib", "harfbuzz"]
+makedeps = []
+source_url = "https://download.gnome.org/sources/pango/1.59/pango-1.59.0.tar.xz"
+sha256 = "83e24a8cb7fa42c7a679789bd9793179c9f1777524f25e301b77efd7d1f2bbc0"
+
+build = """
+cd pango-1.59.0
+meson setup build \
+  --prefix=/usr \
+  --buildtype=release \
+  -Dbuild-testsuite=false \
+  -Dbuild-examples=false \
+  -Dintrospection=disabled \
+  -Dxft=disabled
+ninja -C build
+DESTDIR="$PKG_DIR" ninja -C build install
+"""

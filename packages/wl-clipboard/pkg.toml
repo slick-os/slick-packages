@@ -1,0 +1,17 @@
+name = "wl-clipboard"
+version = "2.2.1"
+arch = "x86_64"
+description = "Command-line copy/paste utilities for Wayland"
+deps = ["glibc", "wayland", "wayland-protocols"]
+makedeps = []
+source_url = "https://github.com/bugaevc/wl-clipboard/archive/refs/tags/v2.2.1.tar.gz"
+sha256 = "6eb8081207fb5581d1d82c4bcd9587205a31a3d47bea3ebeb7f41aa1143783eb"
+
+build = """
+cd wl-clipboard-2.2.1
+meson setup build \
+  --prefix=/usr \
+  --buildtype=release
+ninja -C build
+DESTDIR="$PKG_DIR" ninja -C build install
+"""
