@@ -129,6 +129,22 @@
         "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/brotli/pkg.toml"
       }
     ],
+    "btop": [
+      {
+        "name": "btop",
+        "version": "1.4.8",
+        "arch": "x86_64",
+        "description": "Monitor of resources",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 2423772,
+        "binary_url": "https://repo.slickos.org/btop-1.4.8-x86_64.ynk",
+        "binary_sha256": "e37f318327d0592b841ae7faaa773a31d4892e477e41920adbd4426bebb73959",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/btop/1.4.8/pkg.toml"
+      }
+    ],
     "btrfs-progs": [
       {
         "name": "btrfs-progs",
@@ -447,6 +463,23 @@
         "binary_url": "https://repo.slickos.org/file-5.46-x86_64.ynk",
         "binary_sha256": "e25b42ddc645b55bfb0c4bf1b668068f17e6b7ca005a4b721bab5c686aeacb0b",
         "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/file/pkg.toml"
+      }
+    ],
+    "fish": [
+      {
+        "name": "fish",
+        "version": "4.10.0",
+        "arch": "x86_64",
+        "description": "User friendly shell intended mostly for interactive use",
+        "deps": [
+          "glibc",
+          "pcre2"
+        ],
+        "makedeps": [],
+        "installed_size": 38683178,
+        "binary_url": "https://repo.slickos.org/fish-4.10.0-x86_64.ynk",
+        "binary_sha256": "6d2382ed9d5538be9c42e39db584ff40b5a44d0399594adbaadadfd63767fd2c",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/fish/4.10.0/pkg.toml"
       }
     ],
     "flatpak": [
@@ -886,6 +919,22 @@
         "binary_url": "https://repo.slickos.org/jbigkit-2.1-x86_64.ynk",
         "binary_sha256": "5042fad2628c3b90f0f5f8de679d5eb343966743a6202d3d52c9864110767e39",
         "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/jbigkit/pkg.toml"
+      }
+    ],
+    "jq": [
+      {
+        "name": "jq",
+        "version": "1.8.2",
+        "arch": "x86_64",
+        "description": "Command-line JSON processor",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 7296334,
+        "binary_url": "https://repo.slickos.org/jq-1.8.2-x86_64.ynk",
+        "binary_sha256": "327e2a1ef1bf1ae0221a739201e02931883f939a7a06d86def3d4c0641e58dbf",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/jq/1.8.2/pkg.toml"
       }
     ],
     "json-glib": [
@@ -1960,6 +2009,24 @@
         "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/tzdata/pkg.toml"
       }
     ],
+    "unzip": [
+      {
+        "name": "unzip",
+        "version": "6.0",
+        "arch": "x86_64",
+        "description": "List, test and extract compressed files in a ZIP archive",
+        "deps": [
+          "glibc",
+          "bash",
+          "bzip2"
+        ],
+        "makedeps": [],
+        "installed_size": 621171,
+        "binary_url": "https://repo.slickos.org/unzip-6.0-x86_64.ynk",
+        "binary_sha256": "df70b84f00b1f3fd6eb5f44aff233ddec5317d63eef43b9aa66490f7c734cfa3",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/unzip/6.0/pkg.toml"
+      }
+    ],
     "utf8proc": [
       {
         "name": "utf8proc",
@@ -1990,6 +2057,25 @@
         "binary_url": "https://repo.slickos.org/util-linux-libs-2.41.3.1-x86_64.ynk",
         "binary_sha256": "94807178079088a470602a44747fb67d436f41a5a3ccffa09b765d4d57b51ae7",
         "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/util-linux-libs/pkg.toml"
+      }
+    ],
+    "vim": [
+      {
+        "name": "vim",
+        "version": "9.2.1031",
+        "arch": "x86_64",
+        "description": "Vim editor (vi clone)",
+        "deps": [
+          "glibc",
+          "acl",
+          "libgcrypt",
+          "zlib"
+        ],
+        "makedeps": [],
+        "installed_size": 45795335,
+        "binary_url": "https://repo.slickos.org/vim-9.2.1031-x86_64.ynk",
+        "binary_sha256": "4e9ea470fecc21198bad2a35a6814b1028000895e83ab379990afd153ca3263e",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/vim/9.2.1031/pkg.toml"
       }
     ],
     "wayfire": [
@@ -2264,6 +2350,24 @@
         "binary_url": "https://repo.slickos.org/zlib-1.3.1-x86_64.ynk",
         "binary_sha256": "d44a4f41f99cd5c20e69d820fa2d9eb41699eb421062d409538e07f33e19d96b",
         "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/zlib/pkg.toml"
+      }
+    ],
+    "zsh": [
+      {
+        "name": "zsh",
+        "version": "5.9.3",
+        "arch": "x86_64",
+        "description": "Z SHell",
+        "deps": [
+          "glibc",
+          "libcap",
+          "pcre2"
+        ],
+        "makedeps": [],
+        "installed_size": 9882889,
+        "binary_url": "https://repo.slickos.org/zsh-5.9.3-x86_64.ynk",
+        "binary_sha256": "14beb5409ff660da2cdf87caedefccd72adbd2c9c9d6b68f8e7eb45ea8f18dec",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/zsh/5.9.3/pkg.toml"
       }
     ],
     "zstd": [
