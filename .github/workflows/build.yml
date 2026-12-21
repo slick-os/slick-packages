@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       rebuild_all:
-        description: "Rebuild all packages even if .ynk already exists in R2"
+        description: "Rebuild all packages even if already present in repo.json"
         type: boolean
         default: false
 
@@ -32,84 +32,112 @@ jobs:
         with:
           path: slick-packages
 
+      - name: Determine missing packages from repo.json
+        id: plan
+        run: |
+          cd slick-packages
+          mkdir -p out/pkgs out/new_pkgs work
+          cp repo.json /tmp/old_repo.json 2>/dev/null || echo '{"packages":{}}' > /tmp/old_repo.json
+
+          TO_BUILD=$(python3 - <<'PY'
+          import json, glob, os, re
+
+          rebuild_all = "${{ inputs.rebuild_all }}" == "true"
+          existing = set()
+          if not rebuild_all and os.path.exists("repo.json"):
+              data = json.load(open("repo.json"))
+              for name, entries in data.get("packages", {}).items():
+                  for e in entries:
+                      if e.get("binary_url"):
+                          existing.add((name, e.get("version", ""), e.get("arch", "x86_64")))
+
+          to_build = []
+          for recipe in sorted(glob.glob("packages/*/pkg.toml"), reverse=True):
+              txt = open(recipe).read()
+              m_name = re.search(r'^name\s*=\s*"([^"]+)"', txt, re.M)
+              m_ver = re.search(r'^version\s*=\s*"([^"]+)"', txt, re.M)
+              m_arch = re.search(r'^arch\s*=\s*"([^"]+)"', txt, re.M)
+              if not (m_name and m_ver):
+                  continue
+              name = m_name.group(1)
+              ver = m_ver.group(1)
+              arch = m_arch.group(1) if m_arch else "x86_64"
+              if (name, ver, arch) in existing:
+                  print(f"=== Skipping {name}-{ver}-{arch} (already in repo.json) ===", file=os.sys.stderr)
+              else:
+                  to_build.append(recipe)
+          print(" ".join(to_build))
+          PY
+          )
+          echo "to_build=$TO_BUILD" >> "$GITHUB_OUTPUT"
+
       - name: Log in to GitHub Container Registry
+        if: steps.plan.outputs.to_build != ''
         uses: docker/login-action@v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Fetch existing .ynk binaries from Cloudflare R2
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          AWS_DEFAULT_REGION: auto
-          GH_TOKEN: ${{ github.token }}
+      - name: Fetch only build-time dependency .ynk packages (if needed)
+        if: steps.plan.outputs.to_build != ''
         run: |
-          mkdir -p slick-packages/out/pkgs slick-packages/out/new_pkgs slick-packages/work
-          if [ "${{ inputs.rebuild_all }}" != "true" ]; then
-            aws s3 sync "s3://${R2_BUCKET}" slick-packages/out/pkgs \
-              --endpoint-url "${R2_ENDPOINT}" \
-              --exclude "*" --include "*.ynk"
-            if ! ls slick-packages/out/pkgs/*.ynk >/dev/null 2>&1 && gh release view pkgs-v1 --repo "${{ github.repository }}" >/dev/null 2>&1; then
-              echo "R2 bucket is empty; migrating existing .ynk packages from pkgs-v1..."
-              gh release download pkgs-v1 --repo "${{ github.repository }}" -D slick-packages/out/pkgs -p '*.ynk' || true
-              aws s3 sync slick-packages/out/pkgs "s3://${R2_BUCKET}" \
-                --endpoint-url "${R2_ENDPOINT}" \
-                --exclude "*" --include "*.ynk"
-            fi
-          fi
+          cd slick-packages
+          python3 - <<'PY'
+          import json, os, urllib.request
+
+          build_deps = {"wlroots", "wf-config", "ell", "ostree", "inih", "pipewire", "lua"}
+          if not os.path.exists("repo.json"):
+              raise SystemExit(0)
+          data = json.load(open("repo.json"))
+          for name in sorted(build_deps):
+              entries = data.get("packages", {}).get(name, [])
+              if not entries:
+                  continue
+              url = entries[0].get("binary_url")
+              if not url:
+                  continue
+              fn = os.path.join("out/pkgs", os.path.basename(url))
+              print(f"Fetching build-dep {url}...")
+              urllib.request.urlretrieve(url, fn)
+          PY
 
       - name: Build missing .ynk packages in Arch glibc builder container
+        if: steps.plan.outputs.to_build != ''
+        env:
+          TO_BUILD: ${{ steps.plan.outputs.to_build }}
         run: |
           docker run --rm \
             -v "${PWD}/slick-packages:/workspace" \
             -w /workspace \
+            -e TO_BUILD="${TO_BUILD}" \
             ghcr.io/slick-os/slickos-builder:latest \
             sh -eu -c '
-              TO_BUILD=""
-              for recipe in $(find packages -name pkg.toml | sort -r); do
-                name=$(awk -F\" "/^name *=/{print \$2; exit}" "$recipe")
-                ver=$(awk -F\" "/^version *=/{print \$2; exit}" "$recipe")
-                arch=$(awk -F\" "/^arch *=/{print \$2; exit}" "$recipe")
-                arch=${arch:-x86_64}
-                ynk="${name}-${ver}-${arch}.ynk"
-                if [ -f "out/pkgs/$ynk" ]; then
-                  echo "=== Skipping $ynk (already in R2) ==="
-                else
-                  TO_BUILD="$TO_BUILD $recipe"
-                fi
+              for ynk in out/pkgs/*.ynk; do
+                [ -f "$ynk" ] && yoink --root / install "$ynk" --force || true
               done
-
-              if [ -n "$TO_BUILD" ]; then
-                for ynk in out/pkgs/wlroots-*.ynk out/pkgs/wf-config-*.ynk out/pkgs/ell-*.ynk out/pkgs/ostree-*.ynk out/pkgs/inih-*.ynk out/pkgs/pipewire-*.ynk out/pkgs/lua-*.ynk; do
+              FINAL_BUILD=""
+              for recipe in $TO_BUILD; do
+                case "$recipe" in
+                  *ostree*|*flatpak*|*iwd*|*bluez*|*wireplumber*|*xdg-desktop-portal-wlr*) ;;
+                  *) FINAL_BUILD="$FINAL_BUILD $recipe" ;;
+                esac
+              done
+              for recipe in $FINAL_BUILD packages/ostree/pkg.toml packages/flatpak/pkg.toml packages/iwd/pkg.toml packages/bluez/pkg.toml packages/wireplumber/pkg.toml packages/xdg-desktop-portal-wlr/pkg.toml; do
+                echo "$TO_BUILD" | grep -q "$recipe" || continue
+                echo "=== Building $recipe ==="
+                yoink --out-dir out/new_pkgs --work-dir work build "$recipe"
+                for ynk in out/new_pkgs/*.ynk; do
+                  case "$ynk" in
+                    */glibc-*|*/gcc-libs-*|*/bash-*|*/readline-*|*/ncurses-*|*/openssl-*|*/xz-*|*/zstd-*|*/zlib-*|*/libarchive-*|*/libxml2-*|*/curl-*) continue ;;
+                  esac
                   [ -f "$ynk" ] && yoink --root / install "$ynk" --force || true
                 done
-                FINAL_BUILD=""
-                for recipe in $TO_BUILD; do
-                  case "$recipe" in
-                    *ostree*|*flatpak*|*iwd*|*bluez*|*wireplumber*|*xdg-desktop-portal-wlr*) ;;
-                    *) FINAL_BUILD="$FINAL_BUILD $recipe" ;;
-                  esac
-                done
-                for recipe in $FINAL_BUILD packages/ostree/pkg.toml packages/flatpak/pkg.toml packages/iwd/pkg.toml packages/bluez/pkg.toml packages/wireplumber/pkg.toml packages/xdg-desktop-portal-wlr/pkg.toml; do
-                  echo "$TO_BUILD" | grep -q "$recipe" || continue
-                  echo "=== Building $recipe ==="
-                  yoink --out-dir out/new_pkgs --work-dir work build "$recipe"
-                  for ynk in out/new_pkgs/*.ynk; do
-                    case "$ynk" in
-                      */glibc-*|*/gcc-libs-*|*/bash-*|*/readline-*|*/ncurses-*|*/openssl-*|*/xz-*|*/zstd-*|*/zlib-*|*/libarchive-*|*/libxml2-*|*/curl-*) continue ;;
-                    esac
-                    [ -f "$ynk" ] && yoink --root / install "$ynk" --force || true
-                  done
-                done
-              else
-                echo "=== All packages already built, nothing to compile ==="
-              fi
+              done
             '
 
       - name: Publish new .ynk binaries to Cloudflare R2
-        if: always()
+        if: steps.plan.outputs.to_build != ''
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -120,17 +148,19 @@ jobs:
             aws s3 sync out/new_pkgs "s3://${R2_BUCKET}" \
               --endpoint-url "${R2_ENDPOINT}" \
               --exclude "*" --include "*.ynk"
-            cp out/new_pkgs/*.ynk out/pkgs/
           else
             echo "No new .ynk binaries to upload."
           fi
 
-      - name: Regenerate repo.json, upload to R2, and push
+      - name: Merge repo.json, upload to R2, and push
+        if: steps.plan.outputs.to_build != ''
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: auto
         run: |
+          rm -rf slick-packages/out/pkgs/*
+          cp slick-packages/out/new_pkgs/*.ynk slick-packages/out/pkgs/ 2>/dev/null || true
           docker run --rm \
             -v "${PWD}/slick-packages:/workspace" \
             -w /workspace \
@@ -138,6 +168,28 @@ jobs:
             ghcr.io/slick-os/slickos-builder:latest \
             ./scripts/gen-repo.sh
           cd slick-packages
+          python3 - <<'PY'
+          import json
+
+          old_data = json.load(open("/tmp/old_repo.json")) if "${{ inputs.rebuild_all }}" != "true" else {"packages": {}}
+          new_data = json.load(open("repo.json"))
+          merged = old_data.get("packages", {})
+
+          for name, new_entries in new_data.get("packages", {}).items():
+              built = [e for e in new_entries if e.get("binary_url")]
+              if not built:
+                  continue
+              prev = merged.get(name, [])
+              by_key = {(e.get("version"), e.get("arch")): e for e in prev if e.get("binary_url")}
+              for e in built:
+                  by_key[(e.get("version"), e.get("arch"))] = e
+              merged[name] = sorted(by_key.values(), key=lambda x: x.get("version", ""), reverse=True)
+
+          out = {"packages": dict(sorted(merged.items()))}
+          with open("repo.json", "w") as f:
+              json.dump(out, f, indent=2)
+              f.write("\n")
+          PY
           aws s3 cp repo.json "s3://${R2_BUCKET}/repo.json" \
             --endpoint-url "${R2_ENDPOINT}" \
             --content-type "application/json" \
