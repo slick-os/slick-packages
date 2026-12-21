@@ -52,7 +52,7 @@ jobs:
                           existing.add((name, e.get("version", ""), e.get("arch", "x86_64")))
 
           to_build = []
-          for recipe in sorted(glob.glob("packages/*/pkg.toml"), reverse=True):
+          for recipe in sorted(glob.glob("packages/**/pkg.toml", recursive=True), reverse=True):
               txt = open(recipe).read()
               m_name = re.search(r'^name\s*=\s*"([^"]+)"', txt, re.M)
               m_ver = re.search(r'^version\s*=\s*"([^"]+)"', txt, re.M)
@@ -183,6 +183,16 @@ jobs:
           new_data = json.load(open("repo.json"))
           merged = old_data.get("packages", {})
 
+          active = {}
+          import glob, re
+          for recipe in glob.glob("packages/**/pkg.toml", recursive=True):
+              txt = open(recipe).read()
+              mn = re.search(r'^name\s*=\s*"([^"]+)"', txt, re.M)
+              mv = re.search(r'^version\s*=\s*"([^"]+)"', txt, re.M)
+              ma = re.search(r'^arch\s*=\s*"([^"]+)"', txt, re.M)
+              if mn and mv:
+                  active[(mn.group(1), mv.group(1), ma.group(1) if ma else "x86_64")] = recipe
+
           for name, new_entries in new_data.get("packages", {}).items():
               built = [e for e in new_entries if e.get("binary_url")]
               if not built:
@@ -193,7 +203,20 @@ jobs:
                   by_key[(e.get("version"), e.get("arch"))] = e
               merged[name] = sorted(by_key.values(), key=lambda x: x.get("version", ""), reverse=True)
 
-          out = {"packages": dict(sorted(merged.items()))}
+          # Prune entries whose pkg.toml recipe was removed and refresh recipe URLs
+          base_recipe = "https://raw.githubusercontent.com/slick-os/slick-packages/main/"
+          cleaned = {}
+          for name, entries in merged.items():
+              kept = []
+              for e in entries:
+                  key = (name, e.get("version", ""), e.get("arch", "x86_64"))
+                  if key in active:
+                      e["recipe"] = base_recipe + active[key]
+                      kept.append(e)
+              if kept:
+                  cleaned[name] = kept
+
+          out = {"packages": dict(sorted(cleaned.items()))}
           with open("repo.json", "w") as f:
               json.dump(out, f, indent=2)
               f.write("\n")
