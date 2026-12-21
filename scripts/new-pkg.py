@@ -147,15 +147,22 @@ def main() -> int:
     else:
         print(f"Warning: '{args.name}' not found in Arch repo API; using defaults.")
 
-    version = args.version or meta.get("pkgver") or "1.0.0"
     desc = meta.get("pkgdesc") or f"{args.name} package"
     deps = map_deps(meta.get("depends", []))
 
     if args.url:
         print(f"Downloading {args.url}...")
-        sha, _, build_cmd = download_and_inspect(args.url)
+        sha, top_dir, build_cmd = download_and_inspect(args.url)
         src_url = args.url
+        url_ver = None
+        for cand in (top_dir, os.path.basename(args.url)):
+            m = re.search(r"[-_v](\d+(?:\.\d+)+)", cand)
+            if m:
+                url_ver = m.group(1)
+                break
+        version = args.version or url_ver or meta.get("pkgver") or "1.0.0"
     else:
+        version = args.version or meta.get("pkgver") or "1.0.0"
         sha = "<FILL_SHA256>"
         src_url = meta.get("url") or "<FILL_TARBALL_URL>"
         build_cmd = (
