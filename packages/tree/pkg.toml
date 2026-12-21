@@ -1,0 +1,14 @@
+name = "tree"
+version = "2.1.1"
+arch = "x86_64"
+description = "Directory listing program displaying a depth indented list of files"
+deps = ["glibc"]
+makedeps = []
+source_url = "https://gitlab.com/OldManProgrammer/unix-tree/-/archive/2.1.1/unix-tree-2.1.1.tar.gz"
+sha256 = "bcd2a0327ad40592a9c43e09a4d2ef834e6f17aa9a59012a5fb1007950b5eced"
+
+build = """
+cd unix-tree-2.1.1
+make PREFIX=/usr
+make PREFIX="$PKG_DIR/usr" MANDIR="$PKG_DIR/usr/share/man" install
+"""
