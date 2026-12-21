@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a packages/<name>/<version>/pkg.toml recipe using Arch metadata and tarball inspection."""
+"""Generate a packages/<name>/<version>/pkg.toml recipe from Void Linux templates + Arch metadata."""
 
 import argparse
 import hashlib
@@ -9,6 +9,7 @@ import re
 import sys
 import tarfile
 import tempfile
+import urllib.error
 import urllib.request
 
 
@@ -16,16 +17,63 @@ ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 PACKAGES_DIR = os.path.join(ROOT_DIR, "packages")
 
 
-def fetch_json(url: str) -> dict:
+def fetch_text(url: str) -> str | None:
     req = urllib.request.Request(url, headers={"User-Agent": "slick-packages/1.0"})
-    with urllib.request.urlopen(req, timeout=15) as r:
-        return json.loads(r.read().decode())
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r:
+            return r.read().decode()
+    except urllib.error.HTTPError:
+        return None
 
 
 def fetch_arch_meta(name: str) -> dict:
-    data = fetch_json(f"https://archlinux.org/packages/search/json/?name={name}")
+    raw = fetch_text(f"https://archlinux.org/packages/search/json/?name={name}")
+    if not raw:
+        return {}
+    data = json.loads(raw)
     results = [r for r in data.get("results", []) if r.get("pkgname") == name]
     return results[0] if results else {}
+
+
+def parse_void_template(name: str) -> dict:
+    txt = fetch_text(
+        f"https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/{name}/template"
+    )
+    if not txt:
+        return {}
+
+    def get_var(key: str) -> str:
+        m = re.search(rf'^{key}=(?:"([^"]*)"|\'([^\']*)\'|([^\s#]+))', txt, re.M)
+        if not m:
+            return ""
+        return next((g for g in m.groups() if g is not None), "").strip()
+
+    ver = get_var("version")
+    pkgname = get_var("pkgname") or name
+
+    def expand(val: str) -> str:
+        val = val.replace("${version}", ver).replace("$version", ver)
+        val = val.replace("${pkgname}", pkgname).replace("$pkgname", pkgname)
+        if "." in ver:
+            maj_min = ".".join(ver.split(".")[:2])
+            val = val.replace("${version%.*}", maj_min)
+        return val
+
+    dist_raw = expand(get_var("distfiles"))
+    dist_url = dist_raw.split()[0] if dist_raw else ""
+    checksum = get_var("checksum").split()[0] if get_var("checksum") else ""
+    if not re.fullmatch(r"[0-9a-fA-F]{64}", checksum):
+        checksum = ""
+
+    return {
+        "version": ver,
+        "short_desc": get_var("short_desc"),
+        "build_style": get_var("build_style"),
+        "configure_args": expand(get_var("configure_args")),
+        "distfiles": dist_url,
+        "checksum": checksum,
+        "depends": expand(get_var("depends")).split(),
+    }
 
 
 def map_deps(raw_deps: list[str]) -> list[str]:
@@ -39,6 +87,7 @@ def map_deps(raw_deps: list[str]) -> list[str]:
         "openssl": "openssl",
         "curl": "curl",
         "glib2": "glib",
+        "glib": "glib",
         "glibc": "glibc",
         "gcc-libs": "gcc-libs",
         "ncurses": "ncurses",
@@ -58,7 +107,7 @@ def map_deps(raw_deps: list[str]) -> list[str]:
         "cairo": "cairo",
         "gdk-pixbuf2": "gdk-pixbuf",
     }
-    out = []
+    out = ["glibc"] if "glibc" in known else []
     for d in raw_deps:
         base = re.split(r"[<>=:]", d)[0]
         mapped = alias.get(base, base)
@@ -67,7 +116,7 @@ def map_deps(raw_deps: list[str]) -> list[str]:
     return out
 
 
-def download_and_inspect(url: str) -> tuple[str, str, str]:
+def download_and_inspect(url: str, extra_args: str = "", build_style: str = "") -> tuple[str, str, str]:
     with tempfile.NamedTemporaryFile(delete=False) as tmp:
         tmp_path = tmp.name
     try:
@@ -93,28 +142,31 @@ def download_and_inspect(url: str) -> tuple[str, str, str]:
         except tarfile.TarError:
             pass
 
-        if "meson.build" in files:
+        args_suffix = f" {extra_args}" if extra_args else ""
+        if build_style == "meson" or "meson.build" in files:
             build_tpl = (
                 f"cd {top_dir}\n"
-                'meson setup build --prefix=/usr --buildtype=release\n'
+                f"meson setup build --prefix=/usr --buildtype=release{args_suffix}\n"
                 "ninja -C build\n"
                 'DESTDIR="$PKG_DIR" ninja -C build install'
             )
-        elif "CMakeLists.txt" in files:
+        elif build_style == "cmake" or "CMakeLists.txt" in files:
             build_tpl = (
                 f"cd {top_dir}\n"
-                "cmake -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release\n"
+                f"cmake -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release{args_suffix}\n"
                 "cmake --build build\n"
                 'DESTDIR="$PKG_DIR" cmake --install build'
             )
-        elif "Cargo.toml" in files:
+        elif build_style == "cargo" or "Cargo.toml" in files:
             build_tpl = (
                 f"cd {top_dir}\n"
-                "cargo build --release --locked\n"
+                f"cargo build --release --locked{args_suffix}\n"
                 'install -Dm755 target/release/<BIN> "$PKG_DIR/usr/bin/<BIN>"'
             )
-        elif "configure" in files or "configure.ac" in files:
-            cfg = "./configure --prefix=/usr" if "configure" in files else "autoreconf -fi && ./configure --prefix=/usr"
+        elif build_style == "gnu-configure" or "configure" in files or "configure.ac" in files:
+            cfg = f"./configure --prefix=/usr{args_suffix}"
+            if "configure" not in files and "configure.ac" in files:
+                cfg = f"autoreconf -fi && {cfg}"
             build_tpl = (
                 f"cd {top_dir}\n"
                 f"{cfg}\n"
@@ -134,37 +186,44 @@ def download_and_inspect(url: str) -> tuple[str, str, str]:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Create a pkg.toml recipe from Arch metadata + tarball")
+    ap = argparse.ArgumentParser(
+        description="Create a pkg.toml recipe from Void Linux template + Arch metadata"
+    )
     ap.add_argument("name", help="Package name (e.g. jq, ripgrep, tmux)")
-    ap.add_argument("--version", help="Override version (defaults to Arch pkgver)")
-    ap.add_argument("--url", help="Source tarball URL (downloads to compute sha256 & detect build system)")
+    ap.add_argument("--version", help="Override version")
+    ap.add_argument("--url", help="Override source tarball URL")
     ap.add_argument("--force", action="store_true", help="Overwrite existing pkg.toml")
     args = ap.parse_args()
 
-    meta = fetch_arch_meta(args.name)
-    if meta:
-        print(f"Found Arch package: {meta['pkgname']} {meta['pkgver']} ({meta.get('url', '')})")
-    else:
-        print(f"Warning: '{args.name}' not found in Arch repo API; using defaults.")
+    void = parse_void_template(args.name)
+    arch = fetch_arch_meta(args.name)
+    if void:
+        print(f"Found Void template: {args.name} {void.get('version', '')} (style: {void.get('build_style') or 'auto'})")
+    if arch:
+        print(f"Found Arch metadata: {arch['pkgname']} {arch['pkgver']}")
 
-    desc = meta.get("pkgdesc") or f"{args.name} package"
-    deps = map_deps(meta.get("depends", []))
+    desc = void.get("short_desc") or arch.get("pkgdesc") or f"{args.name} package"
+    deps = map_deps(arch.get("depends", []) + void.get("depends", []))
+    src_url = args.url or void.get("distfiles") or ""
 
-    if args.url:
-        print(f"Downloading {args.url}...")
-        sha, top_dir, build_cmd = download_and_inspect(args.url)
-        src_url = args.url
+    if src_url:
+        print(f"Downloading {src_url}...")
+        sha, top_dir, build_cmd = download_and_inspect(
+            src_url,
+            extra_args=void.get("configure_args", ""),
+            build_style=void.get("build_style", ""),
+        )
         url_ver = None
-        for cand in (top_dir, os.path.basename(args.url)):
+        for cand in (top_dir, os.path.basename(src_url)):
             m = re.search(r"[-_v](\d+(?:\.\d+)+)", cand)
             if m:
                 url_ver = m.group(1)
                 break
-        version = args.version or url_ver or meta.get("pkgver") or "1.0.0"
+        version = args.version or (void.get("version") if not args.url else None) or url_ver or arch.get("pkgver") or "1.0.0"
     else:
-        version = args.version or meta.get("pkgver") or "1.0.0"
-        sha = "<FILL_SHA256>"
-        src_url = meta.get("url") or "<FILL_TARBALL_URL>"
+        version = args.version or void.get("version") or arch.get("pkgver") or "1.0.0"
+        sha = void.get("checksum") or "<FILL_SHA256>"
+        src_url = arch.get("url") or "<FILL_TARBALL_URL>"
         build_cmd = (
             f"cd {args.name}-{version}\n"
             "./configure --prefix=/usr\n"
