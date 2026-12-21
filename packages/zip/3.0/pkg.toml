@@ -11,5 +11,5 @@ build = """
 cd zip30
 sed -i 's/CC=gcc/CC="gcc -std=gnu17 -Wno-implicit-function-declaration"/g' unix/Makefile
 make -j$(nproc) -f unix/Makefile generic_gcc
-make PREFIX=/usr DESTDIR="$PKG_DIR" -f unix/Makefile install
+make prefix="$PKG_DIR/usr" -f unix/Makefile install
 """

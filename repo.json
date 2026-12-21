@@ -2352,23 +2352,6 @@
         "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/yyjson/pkg.toml"
       }
     ],
-    "zip": [
-      {
-        "name": "zip",
-        "version": "3.0",
-        "arch": "x86_64",
-        "description": "Create/update ZIP files compatible with pkzip",
-        "deps": [
-          "glibc",
-          "bzip2"
-        ],
-        "makedeps": [],
-        "installed_size": 0,
-        "binary_url": "https://repo.slickos.org/zip-3.0-x86_64.ynk",
-        "binary_sha256": "e04ed6a6656b22e4811d56da368191878a20cf6645a5d85bc018712cfe730428",
-        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/zip/3.0/pkg.toml"
-      }
-    ],
     "zlib": [
       {
         "name": "zlib",

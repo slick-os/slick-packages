@@ -9,7 +9,8 @@ sha256 = "766e48423e79359ea31e41db9e5c289675947a7fcf2efdcedb726ac9d0da3784"
 
 build = """
 cd wget-1.25.0
-CPPFLAGS="-DOPENSSL_NO_SSL3" ./configure --prefix=/usr --with-ssl=openssl
+sed -i 's/SSLv3_client_method/TLS_client_method/g' src/openssl.c
+./configure --prefix=/usr --with-ssl=openssl
 make -j$(nproc)
 make DESTDIR="$PKG_DIR" install
 """
