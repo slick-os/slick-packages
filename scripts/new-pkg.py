@@ -16,6 +16,23 @@ import urllib.request
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 PACKAGES_DIR = os.path.join(ROOT_DIR, "packages")
 
+VOID_SITES = {
+    "SOURCEFORGE_SITE": "https://downloads.sourceforge.net/sourceforge",
+    "NONGNU_SITE": "https://download.savannah.nongnu.org/releases",
+    "UBUNTU_SITE": "http://archive.ubuntu.com/ubuntu/pool",
+    "XORG_SITE": "https://www.x.org/releases/individual",
+    "DEBIAN_SITE": "https://ftp.debian.org/debian/pool",
+    "GNOME_SITE": "https://download.gnome.org/sources",
+    "KERNEL_SITE": "https://www.kernel.org/pub/linux",
+    "CPAN_SITE": "https://www.cpan.org/modules/by-module",
+    "PYPI_SITE": "https://files.pythonhosted.org/packages/source",
+    "MOZILLA_SITE": "https://ftp.mozilla.org/pub",
+    "GNU_SITE": "https://ftp.gnu.org/gnu",
+    "FREEDESKTOP_SITE": "https://www.freedesktop.org/software",
+    "KDE_SITE": "https://download.kde.org/stable",
+    "VIDEOLAN_SITE": "https://download.videolan.org/pub/videolan",
+}
+
 
 def fetch_text(url: str) -> str | None:
     req = urllib.request.Request(url, headers={"User-Agent": "slick-packages/1.0"})
@@ -51,12 +68,21 @@ def parse_void_template(name: str) -> dict:
     ver = get_var("version")
     pkgname = get_var("pkgname") or name
 
+    env = dict(VOID_SITES)
+    for m in re.finditer(r'^([A-Za-z_][A-Za-z0-9_]*)=(?:"([^"]*)"|\'([^\']*)\'|([^\s#]+))', txt, re.M):
+        k = m.group(1)
+        v = next((g for g in m.groups()[1:] if g is not None), "").strip()
+        if k not in env and k not in {"distfiles", "checksum", "depends", "configure_args", "short_desc"}:
+            env[k] = v
+    env["version"] = ver
+    env["pkgname"] = pkgname
+
     def expand(val: str) -> str:
-        val = val.replace("${version}", ver).replace("$version", ver)
-        val = val.replace("${pkgname}", pkgname).replace("$pkgname", pkgname)
         if "." in ver:
-            maj_min = ".".join(ver.split(".")[:2])
-            val = val.replace("${version%.*}", maj_min)
+            val = val.replace("${version%.*}", ".".join(ver.split(".")[:2]))
+            val = val.replace("${version%%.*}", ver.split(".")[0])
+        for k, v in sorted(env.items(), key=lambda item: -len(item[0])):
+            val = val.replace(f"${{{k}}}", v).replace(f"${k}", v)
         return val
 
     dist_raw = expand(get_var("distfiles"))
@@ -65,11 +91,14 @@ def parse_void_template(name: str) -> dict:
     if not re.fullmatch(r"[0-9a-fA-F]{64}", checksum):
         checksum = ""
 
+    configure_args = re.sub(r"\$\(vopt_[^)]*\)", "", expand(get_var("configure_args")))
+    configure_args = " ".join(configure_args.split())
+
     return {
         "version": ver,
         "short_desc": get_var("short_desc"),
         "build_style": get_var("build_style"),
-        "configure_args": expand(get_var("configure_args")),
+        "configure_args": configure_args,
         "distfiles": dist_url,
         "checksum": checksum,
         "depends": expand(get_var("depends")).split(),
