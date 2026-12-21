@@ -1685,6 +1685,22 @@
         "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/ncurses/pkg.toml"
       }
     ],
+    "neovim": [
+      {
+        "name": "neovim",
+        "version": "0.13.0",
+        "arch": "x86_64",
+        "description": "Fork of Vim aiming to improve user experience, plugins and GUIs",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 42824241,
+        "binary_url": "https://repo.slickos.org/neovim-0.13.0-x86_64.ynk",
+        "binary_sha256": "03ff04975c5c050ec86ebb7d5d3b58a8a96d5c222ca5078b88c4f35f58993531",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/neovim/0.13.0/pkg.toml"
+      }
+    ],
     "npth": [
       {
         "name": "npth",
