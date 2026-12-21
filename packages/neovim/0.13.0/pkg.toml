@@ -9,7 +9,9 @@ sha256 = "1f2ca24d1286b611400d6db83edf46d98d67c0a52fa67d17929d5af3436e55e3"
 
 build = """
 cd neovim-0.13.0
-cmake -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DCOMPILE_LUA=OFF -DENABLE_TRANSLATIONS=ON -DPREFER_LUA=ON
+cmake -S cmake.deps -B .deps -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build .deps
+cmake -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DENABLE_TRANSLATIONS=ON
 cmake --build build
 DESTDIR="$PKG_DIR" cmake --install build
 """
