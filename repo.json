@@ -2180,6 +2180,27 @@
         "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/wf-config/pkg.toml"
       }
     ],
+    "wget": [
+      {
+        "name": "wget",
+        "version": "1.25.0",
+        "arch": "x86_64",
+        "description": "GNU wget download utility",
+        "deps": [
+          "glibc",
+          "openssl",
+          "pcre2",
+          "util-linux-libs",
+          "zlib",
+          "ca-certificates"
+        ],
+        "makedeps": [],
+        "installed_size": 4822826,
+        "binary_url": "https://repo.slickos.org/wget-1.25.0-x86_64.ynk",
+        "binary_sha256": "569a795c1c5353f7b580c8b1640a81f44e528adde94c3928c8fcaba70e8d5de5",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/wget/1.25.0/pkg.toml"
+      }
+    ],
     "wireplumber": [
       {
         "name": "wireplumber",
@@ -2350,6 +2371,23 @@
         "binary_url": "https://repo.slickos.org/yyjson-0.13.0-x86_64.ynk",
         "binary_sha256": "9ff96814905885bc0a8a8acd0a93912d975bee0169f444d94ba848b51f9d4146",
         "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/yyjson/pkg.toml"
+      }
+    ],
+    "zip": [
+      {
+        "name": "zip",
+        "version": "3.0",
+        "arch": "x86_64",
+        "description": "Create/update ZIP files compatible with pkzip",
+        "deps": [
+          "glibc",
+          "bzip2"
+        ],
+        "makedeps": [],
+        "installed_size": 681463,
+        "binary_url": "https://repo.slickos.org/zip-3.0-x86_64.ynk",
+        "binary_sha256": "cf03bbbdde97282f46d15679902ea441662f5d58a54d2ada8c594e6c761e2e02",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/zip/3.0/pkg.toml"
       }
     ],
     "zlib": [
