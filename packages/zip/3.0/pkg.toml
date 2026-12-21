@@ -9,7 +9,7 @@ sha256 = "f0e8bb1f9b7eb0b01285495a2699df3a4b766784c1765a8f1aeedf63c0806369"
 
 build = """
 cd zip30
-sed -i 's/CC=gcc/CC="gcc -std=gnu17"/g' unix/Makefile
+sed -i 's/CC=gcc/CC="gcc -std=gnu17 -Wno-implicit-function-declaration"/g' unix/Makefile
 make -j$(nproc) -f unix/Makefile generic_gcc
 make PREFIX=/usr DESTDIR="$PKG_DIR" -f unix/Makefile install
 """
