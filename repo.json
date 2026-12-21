@@ -1919,6 +1919,20 @@
     "tree": [
       {
         "name": "tree",
+        "version": "2.2.1",
+        "arch": "x86_64",
+        "description": "Directory listing program displaying a depth indented list of files",
+        "deps": [
+          "glibc"
+        ],
+        "makedeps": [],
+        "installed_size": 123639,
+        "binary_url": "https://repo.slickos.org/tree-2.2.1-x86_64.ynk",
+        "binary_sha256": "76fe7acbe6192bc0697dbcb04c5735428bf2049f3a35df458fac52d1db9dbc3a",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/tree/pkg.toml"
+      },
+      {
+        "name": "tree",
         "version": "2.1.1",
         "arch": "x86_64",
         "description": "Directory listing program displaying a depth indented list of files",
