@@ -1,0 +1,15 @@
+name = "zsh"
+version = "5.9.3"
+arch = "x86_64"
+description = "Z SHell"
+deps = ["glibc", "libcap", "pcre2"]
+makedeps = []
+source_url = "https://www.zsh.org/pub/zsh-5.9.3.tar.xz"
+sha256 = "460a07591097aab196da8befad6941e9495bd8412d1470e2fc3fac6b74d40c26"
+
+build = """
+cd zsh-5.9.3
+./configure --prefix=/usr --enable-etcdir=/etc/zsh --enable-zshenv=/etc/zsh/zshenv --enable-zlogin=/etc/zsh/zlogin --enable-zlogout=/etc/zsh/zlogout --enable-zprofile=/etc/zsh/zprofile --enable-zshrc=/etc/zsh/zshrc --enable-maildir-support --enable-function-subdirs --enable-fndir=/usr/share/zsh/functions --with-term-lib=ncursesw --enable-scriptdir=/usr/share/zsh/scripts --enable-pcre --enable-multibyte --enable-cap --with-tcsetpgrp zsh_cv_shared_environ=yes zsh_cv_func_dlsym_needs_underscore=no zsh_cv_sys_dynamic_execsyms=yes
+make -j$(nproc)
+make DESTDIR="$PKG_DIR" install
+"""

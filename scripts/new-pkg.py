@@ -33,6 +33,8 @@ VOID_SITES = {
     "VIDEOLAN_SITE": "https://download.videolan.org/pub/videolan",
 }
 
+ARCHIVE_EXT_RE = re.compile(r"\.(tar\.(gz|xz|bz2|zst|lz)|tgz|txz|tbz2|zip)(\?.*)?$", re.I)
+
 
 def fetch_text(url: str) -> str | None:
     req = urllib.request.Request(url, headers={"User-Agent": "slick-packages/1.0"})
@@ -102,6 +104,7 @@ def parse_void_template(name: str) -> dict:
         "distfiles": dist_url,
         "checksum": checksum,
         "depends": expand(get_var("depends")).split(),
+        "has_custom_build": bool(re.search(r"^(do_build|do_install)\s*\(\)", txt, re.M)),
     }
 
 
@@ -159,6 +162,7 @@ def download_and_inspect(url: str, extra_args: str = "", build_style: str = "") 
 
         top_dir = ""
         files = set()
+        subfiles = set()
         try:
             with tarfile.open(tmp_path, "r:*") as tf:
                 names = tf.getnames()
@@ -168,6 +172,8 @@ def download_and_inspect(url: str, extra_args: str = "", build_style: str = "") 
                     parts = n.split("/")
                     if len(parts) == 2:
                         files.add(parts[1])
+                    elif len(parts) == 3:
+                        subfiles.add(f"{parts[1]}/{parts[2]}")
         except tarfile.TarError:
             pass
 
@@ -202,6 +208,15 @@ def download_and_inspect(url: str, extra_args: str = "", build_style: str = "") 
                 "make -j$(nproc)\n"
                 'make DESTDIR="$PKG_DIR" install'
             )
+        elif (
+            "unix/Makefile" in subfiles
+            and not any(m in files for m in ("Makefile", "makefile", "GNUmakefile"))
+        ):
+            build_tpl = (
+                f"cd {top_dir or '<SRC_DIR>'}\n"
+                "make -j$(nproc) -f unix/Makefile generic\n"
+                'make PREFIX=/usr DESTDIR="$PKG_DIR" -f unix/Makefile install'
+            )
         else:
             build_tpl = (
                 f"cd {top_dir or '<SRC_DIR>'}\n"
@@ -214,20 +229,67 @@ def download_and_inspect(url: str, extra_args: str = "", build_style: str = "") 
             os.remove(tmp_path)
 
 
+def validate_pkg_toml(text: str, require_source: bool = True) -> list[str]:
+    errors = []
+    for bad in ("<FILL_SHA256>", "<FILL_TARBALL_URL>", "<SRC_DIR>", "$(vopt_"):
+        if bad in text:
+            errors.append(f"contains '{bad}'")
+    for m in re.finditer(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}", text):
+        var = m.group(1)
+        if var in VOID_SITES or var in {"version", "pkgname"} or var.startswith("XBPS_"):
+            errors.append(f"unresolved Void variable '${{{var}}}'")
+    url_m = re.search(r'^source_url\s*=\s*"([^"]+)"', text, re.M)
+    if url_m:
+        url = url_m.group(1)
+        if url != "none" and not ARCHIVE_EXT_RE.search(url):
+            errors.append("source_url does not point to a source archive")
+        elif url == "none" and require_source:
+            errors.append("source_url cannot be 'none'")
+    elif require_source:
+        errors.append("source_url is missing")
+    return errors
+
+
+def check_all_packages() -> int:
+    failed = 0
+    for root, _, filenames in os.walk(PACKAGES_DIR):
+        for fn in filenames:
+            if fn != "pkg.toml":
+                continue
+            path = os.path.join(root, fn)
+            with open(path, encoding="utf-8") as f:
+                errs = validate_pkg_toml(f.read(), require_source=False)
+            if errs:
+                rel = os.path.relpath(path, ROOT_DIR)
+                print(f"INVALID {rel}: {'; '.join(errs)}", file=sys.stderr)
+                failed += 1
+    if not failed:
+        print("All pkg.toml files passed validation.")
+    return 1 if failed else 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(
         description="Create a pkg.toml recipe from Void Linux template + Arch metadata"
     )
-    ap.add_argument("name", help="Package name (e.g. jq, ripgrep, tmux)")
+    ap.add_argument("name", nargs="?", help="Package name (e.g. jq, ripgrep, tmux)")
+    ap.add_argument("--void-name", help="Override Void template name (e.g. fish-shell)")
     ap.add_argument("--version", help="Override version")
     ap.add_argument("--url", help="Override source tarball URL")
     ap.add_argument("--force", action="store_true", help="Overwrite existing pkg.toml")
+    ap.add_argument("--check", action="store_true", help="Validate all existing pkg.toml files")
     args = ap.parse_args()
 
-    void = parse_void_template(args.name)
+    if args.check:
+        return check_all_packages()
+    if not args.name:
+        ap.error("the following arguments are required: name (or use --check)")
+
+    void_name = args.void_name or args.name
+    void = parse_void_template(void_name)
     arch = fetch_arch_meta(args.name)
     if void:
-        print(f"Found Void template: {args.name} {void.get('version', '')} (style: {void.get('build_style') or 'auto'})")
+        print(f"Found Void template: {void_name} {void.get('version', '')} (style: {void.get('build_style') or 'auto'})")
     if arch:
         print(f"Found Arch metadata: {arch['pkgname']} {arch['pkgver']}")
 
@@ -235,30 +297,35 @@ def main() -> int:
     deps = map_deps(arch.get("depends", []) + void.get("depends", []))
     src_url = args.url or void.get("distfiles") or ""
 
-    if src_url:
-        print(f"Downloading {src_url}...")
-        sha, top_dir, build_cmd = download_and_inspect(
-            src_url,
-            extra_args=void.get("configure_args", ""),
-            build_style=void.get("build_style", ""),
+    if not src_url:
+        print(
+            f"Error: no source tarball URL found for '{args.name}'. Pass --url <tarball_url> or --void-name <void_pkg>.",
+            file=sys.stderr,
         )
-        url_ver = None
-        for cand in (top_dir, os.path.basename(src_url)):
-            m = re.search(r"[-_v](\d+(?:\.\d+)+)", cand)
-            if m:
-                url_ver = m.group(1)
-                break
-        version = args.version or (void.get("version") if not args.url else None) or url_ver or arch.get("pkgver") or "1.0.0"
-    else:
-        version = args.version or void.get("version") or arch.get("pkgver") or "1.0.0"
-        sha = void.get("checksum") or "<FILL_SHA256>"
-        src_url = arch.get("url") or "<FILL_TARBALL_URL>"
-        build_cmd = (
-            f"cd {args.name}-{version}\n"
-            "./configure --prefix=/usr\n"
-            "make -j$(nproc)\n"
-            'make DESTDIR="$PKG_DIR" install'
+        return 1
+    if not ARCHIVE_EXT_RE.search(src_url):
+        print(
+            f"Error: source URL does not look like a source archive: {src_url}",
+            file=sys.stderr,
         )
+        return 1
+
+    print(f"Downloading {src_url}...")
+    sha, top_dir, build_cmd = download_and_inspect(
+        src_url,
+        extra_args=void.get("configure_args", ""),
+        build_style=void.get("build_style", ""),
+    )
+    url_ver = None
+    for cand in (top_dir, os.path.basename(src_url)):
+        m = re.search(r"[-_v](\d+(?:\.\d+)+)", cand)
+        if m:
+            url_ver = m.group(1)
+            break
+    version = args.version or (void.get("version") if not args.url else None) or url_ver or arch.get("pkgver") or "1.0.0"
+
+    if void and (not void.get("build_style") or void.get("has_custom_build")):
+        print("WARNING: Void template uses custom do_build/do_install — verify build commands in pkg.toml!", file=sys.stderr)
 
     out_dir = os.path.join(PACKAGES_DIR, args.name, version)
     out_file = os.path.join(out_dir, "pkg.toml")
@@ -279,6 +346,11 @@ def main() -> int:
         f'sha256 = "{sha}"\n\n'
         f'build = """\n{build_cmd}\n"""\n'
     )
+    errs = validate_pkg_toml(toml)
+    if errs:
+        print(f"Error: generated pkg.toml failed validation: {'; '.join(errs)}", file=sys.stderr)
+        return 1
+
     with open(out_file, "w") as f:
         f.write(toml)
     print(f"Created {out_file}")

@@ -1,0 +1,15 @@
+name = "vim"
+version = "9.2.1031"
+arch = "x86_64"
+description = "Vim editor (vi clone)"
+deps = ["glibc", "acl", "libgcrypt", "zlib"]
+makedeps = []
+source_url = "https://github.com/vim/vim/archive/refs/tags/v9.2.1031.tar.gz"
+sha256 = "15a2cd025f92593ad6945f906ed0ae93e89b716da99633f80e95b4b6b7bf73dd"
+
+build = """
+cd vim-9.2.1031
+./configure --prefix=/usr
+make -j$(nproc)
+make DESTDIR="$PKG_DIR" install
+"""

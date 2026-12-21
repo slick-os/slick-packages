@@ -1,0 +1,15 @@
+name = "btop"
+version = "1.4.8"
+arch = "x86_64"
+description = "Monitor of resources"
+deps = ["glibc"]
+makedeps = []
+source_url = "https://github.com/aristocratos/btop/archive/refs/tags/v1.4.8.tar.gz"
+sha256 = "67e07c21b770a6d884c5e50ba1d2cfc90732ea57459367d8732ec7ecbeb3be5f"
+
+build = """
+cd btop-1.4.8
+cmake -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+DESTDIR="$PKG_DIR" cmake --install build
+"""
