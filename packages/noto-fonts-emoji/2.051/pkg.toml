@@ -1,0 +1,13 @@
+name = "noto-fonts-emoji"
+version = "2.051"
+arch = "x86_64"
+description = "Google Noto Emoji Fonts"
+deps = []
+makedeps = []
+source_url = "https://github.com/googlefonts/noto-emoji/archive/v2.051.tar.gz"
+sha256 = "04f3d1e5605edebebac00a7a0becb390a4a3ead015066905b27935b30c18e745"
+
+build = """
+mkdir -p "$PKG_DIR/usr/share/fonts/noto-emoji"
+cp noto-emoji-2.051/fonts/NotoColorEmoji.ttf "$PKG_DIR/usr/share/fonts/noto-emoji/"
+"""
