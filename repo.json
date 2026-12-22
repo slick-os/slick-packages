@@ -1701,6 +1701,20 @@
         "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/neovim/0.13.0/pkg.toml"
       }
     ],
+    "noto-fonts-emoji": [
+      {
+        "name": "noto-fonts-emoji",
+        "version": "2.051",
+        "arch": "x86_64",
+        "description": "Google Noto Emoji Fonts",
+        "deps": [],
+        "makedeps": [],
+        "installed_size": 10673480,
+        "binary_url": "https://repo.slickos.org/noto-fonts-emoji-2.051-x86_64.ynk",
+        "binary_sha256": "70795965c20041330ec04797c98f9d41c4d5c92d6bf76d65e846bb8d9820e66e",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/noto-fonts-emoji/2.051/pkg.toml"
+      }
+    ],
     "npth": [
       {
         "name": "npth",
