@@ -162,7 +162,8 @@ jobs:
           if ls out/new_pkgs/*.ynk >/dev/null 2>&1; then
             aws s3 sync out/new_pkgs "s3://${R2_BUCKET}" \
               --endpoint-url "${R2_ENDPOINT}" \
-              --exclude "*" --include "*.ynk"
+              --exclude "*" --include "*.ynk" \
+              --cache-control "public, max-age=31536000, immutable"
           else
             echo "No new .ynk binaries to upload."
           fi
