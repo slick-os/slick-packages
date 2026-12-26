@@ -1,0 +1,23 @@
+name = "librsvg"
+version = "2.59.2"
+arch = "x86_64"
+description = "SVG rendering library and gdk-pixbuf SVG loader"
+deps = ["cairo", "gdk-pixbuf", "glib", "pango", "libxml2", "harfbuzz"]
+makedeps = ["meson", "ninja", "pkg-config", "rust", "cargo-c"]
+source_url = "https://download.gnome.org/sources/librsvg/2.59/librsvg-2.59.2.tar.xz"
+sha256 = "ecd293fb0cc338c170171bbc7bcfbea6725d041c95f31385dc935409933e4597"
+
+build = """
+cd librsvg-2.59.2
+meson setup build \
+  --prefix=/usr \
+  --buildtype=release \
+  -Dintrospection=disabled \
+  -Dvala=disabled \
+  -Ddocs=disabled \
+  -Dtests=false \
+  -Dpixbuf-loader=enabled \
+  -Davif=disabled
+ninja -C build
+DESTDIR="$PKG_DIR" ninja -C build install
+"""
