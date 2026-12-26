@@ -5,7 +5,7 @@ RUN pacman -Syu --noconfirm && \
       base-devel git curl wget ca-certificates \
       cmake meson ninja pkgconf bison flex gperf nasm perl \
       python python-mako python-packaging python-yaml itstool \
-      rust clang \
+      rust clang cargo-c \
       alsa-lib appstream bubblewrap bzip2 cairo dbus expat \
       fcft fontconfig freetype2 fribidi fuse3 gdk-pixbuf2 gettext \
       glib2 glib2-devel glm graphene gtk4 gtk4-layer-shell harfbuzz hwdata \
