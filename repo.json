@@ -1348,6 +1348,33 @@
         "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/libpng/pkg.toml"
       }
     ],
+    "librsvg": [
+      {
+        "name": "librsvg",
+        "version": "2.59.2",
+        "arch": "x86_64",
+        "description": "SVG rendering library and gdk-pixbuf SVG loader",
+        "deps": [
+          "cairo",
+          "gdk-pixbuf",
+          "glib",
+          "pango",
+          "libxml2",
+          "harfbuzz"
+        ],
+        "makedeps": [
+          "meson",
+          "ninja",
+          "pkg-config",
+          "rust",
+          "cargo-c"
+        ],
+        "installed_size": 15076285,
+        "binary_url": "https://repo.slickos.org/librsvg-2.59.2-x86_64.ynk",
+        "binary_sha256": "46421d668a9677ea6d22a04e479aad173b90517d16ed16db9096113f430592e1",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/librsvg/pkg.toml"
+      }
+    ],
     "libseccomp": [
       {
         "name": "libseccomp",
