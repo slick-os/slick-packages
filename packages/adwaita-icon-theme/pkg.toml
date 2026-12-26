@@ -1,0 +1,14 @@
+name = "adwaita-icon-theme"
+version = "49.0"
+arch = "x86_64"
+description = "Standard GNOME/GTK4 Adwaita icon theme (symbolic and full-color)"
+deps = []
+makedeps = ["meson", "ninja", "pkg-config"]
+source_url = "https://download.gnome.org/sources/adwaita-icon-theme/49/adwaita-icon-theme-49.0.tar.xz"
+sha256 = "65166461d1b278aa942f59aa8d0fccf1108d71c65f372c6266e172449791755c"
+
+build = """
+cd adwaita-icon-theme-49.0
+meson setup build --prefix=/usr --buildtype=release
+DESTDIR="$PKG_DIR" ninja -C build install
+"""
