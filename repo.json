@@ -16,6 +16,24 @@
         "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/acl/pkg.toml"
       }
     ],
+    "adwaita-icon-theme": [
+      {
+        "name": "adwaita-icon-theme",
+        "version": "49.0",
+        "arch": "x86_64",
+        "description": "Standard GNOME/GTK4 Adwaita icon theme (symbolic and full-color)",
+        "deps": [],
+        "makedeps": [
+          "meson",
+          "ninja",
+          "pkg-config"
+        ],
+        "installed_size": 13197034,
+        "binary_url": "https://repo.slickos.org/adwaita-icon-theme-49.0-x86_64.ynk",
+        "binary_sha256": "6182e74a958037d36b70c64d7a550f7f0ccb5e1b79782f93e7adb6d7ab979f66",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/adwaita-icon-theme/pkg.toml"
+      }
+    ],
     "alsa-lib": [
       {
         "name": "alsa-lib",
