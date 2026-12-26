@@ -1916,6 +1916,20 @@
         "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/seatd/pkg.toml"
       }
     ],
+    "sof-firmware": [
+      {
+        "name": "sof-firmware",
+        "version": "2026.09.2",
+        "arch": "x86_64",
+        "description": "Sound Open Firmware and topology binaries for Intel/AMD laptops",
+        "deps": [],
+        "makedeps": [],
+        "installed_size": 57639062,
+        "binary_url": "https://repo.slickos.org/sof-firmware-2026.09.2-x86_64.ynk",
+        "binary_sha256": "64771932b89fb57e2c71bca18b6116e3297af591c0b90ba7afd5395976ee9aa2",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/sof-firmware/pkg.toml"
+      }
+    ],
     "spirv-tools": [
       {
         "name": "spirv-tools",
@@ -2213,6 +2227,20 @@
         "binary_url": "https://repo.slickos.org/wget-1.25.0-x86_64.ynk",
         "binary_sha256": "569a795c1c5353f7b580c8b1640a81f44e528adde94c3928c8fcaba70e8d5de5",
         "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/wget/1.25.0/pkg.toml"
+      }
+    ],
+    "wireless-regdb": [
+      {
+        "name": "wireless-regdb",
+        "version": "2026.09.03",
+        "arch": "x86_64",
+        "description": "Wireless regulatory database for Linux (full 5 GHz / DFS channel support)",
+        "deps": [],
+        "makedeps": [],
+        "installed_size": 7433,
+        "binary_url": "https://repo.slickos.org/wireless-regdb-2026.09.03-x86_64.ynk",
+        "binary_sha256": "0eec4e6c101c763aadc26e9fd84ae6b7e685c60d4b9e9b48e912f66432a97a7d",
+        "recipe": "https://raw.githubusercontent.com/slick-os/slick-packages/main/packages/wireless-regdb/pkg.toml"
       }
     ],
     "wireplumber": [
