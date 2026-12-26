@@ -1,0 +1,16 @@
+name = "sof-firmware"
+version = "2026.09.2"
+arch = "x86_64"
+description = "Sound Open Firmware and topology binaries for Intel/AMD laptops"
+deps = []
+makedeps = []
+source_url = "https://github.com/thesofproject/sof-bin/releases/download/v2026.09.2/sof-bin-2026.09.2.tar.gz"
+sha256 = "5f7bc30b2b5c1e6b0da55a33fc44e2b7f56ae9b06952edcde614f51ef6b943e1"
+
+build = """
+cd sof-bin-2026.09.2
+mkdir -p "$PKG_DIR/lib/firmware/intel"
+for dir in sof sof-ace-tplg sof-ipc4 sof-ipc4-lib sof-ipc4-tplg sof-tplg; do
+  [ -d "$dir" ] && cp -a "$dir" "$PKG_DIR/lib/firmware/intel/" || true
+done
+"""
